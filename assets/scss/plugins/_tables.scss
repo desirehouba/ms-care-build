@@ -893,6 +893,45 @@ mat-cell.col-actions {
   // !important : l'emporte sur une largeur locale posée sur la même cellule (ex. .taille)
   flex: 0.34 !important;
 }
+
+// colonne Actions TOUJOURS centrée, dans tous les tableaux : Angular Material ajoute
+// la classe mat-column-actions aux cellules de matColumnDef="actions".
+// Les boutons passent à la ligne plutôt que d'être coupés quand la colonne est étroite.
+mat-header-cell.mat-column-actions,
+mat-cell.mat-column-actions {
+  justify-content: center !important;
+  text-align: center !important;
+}
+// colonne Actions : largeur fixe identique en-tête / lignes (colonnes alignées),
+// assez large pour que les boutons tiennent sur UNE ligne (environ le double de l'ancienne)
+mat-header-cell.mat-column-actions:not(.col-rx-actions):not(.col-line-actions),
+mat-cell.mat-column-actions:not(.col-rx-actions):not(.col-line-actions) {
+  flex: 0 0 220px !important;
+  max-width: 220px !important;
+}
+mat-cell.mat-column-actions {
+  flex-wrap: nowrap;
+}
+// tableaux HTML (<table>) : dernière colonne d'actions centrée
+th.col-actions,
+td.col-actions,
+th.mat-column-actions,
+td.mat-column-actions {
+  text-align: center !important;
+}
+@media (max-width: 600px) {
+  // mobile : une cellule par ligne avec son libellé, alignée à gauche
+  mat-header-cell.mat-column-actions,
+  mat-cell.mat-column-actions {
+    justify-content: flex-start !important;
+    text-align: left !important;
+  }
+  mat-header-cell.mat-column-actions:not(.col-rx-actions),
+  mat-cell.mat-column-actions:not(.col-rx-actions) {
+    flex: 1 1 auto !important;
+    max-width: none !important;
+  }
+}
 // montants en gras
 mat-cell .strong,
 mat-cell.strong {
@@ -978,5 +1017,217 @@ mat-cell.strong {
   .materialTableHeader .right {
     flex: 0 0 auto;
     max-width: none;
+  }
+}
+
+// montants : TOUJOURS à droite dans les tableaux (colonnes marquées col-amount),
+// y compris le titre et les spans internes (.amount / .amounts centrés à l'origine)
+mat-header-cell.col-amount,
+mat-cell.col-amount {
+  justify-content: flex-end !important;
+  text-align: right !important;
+
+  > span:not(.mobile-label),
+  .amount,
+  .amounts,
+  .th-label {
+    text-align: right !important;
+  }
+}
+th.col-amount,
+td.col-amount {
+  text-align: right !important;
+}
+@media (max-width: 600px) {
+  mat-header-cell.col-amount,
+  mat-cell.col-amount {
+    justify-content: flex-start !important;
+    text-align: left !important;
+  }
+}
+
+// montants en gras dans les tableaux
+mat-cell.col-amount {
+  font-weight: 700;
+
+  .mobile-label {
+    font-weight: bold;
+  }
+}
+td.col-amount {
+  font-weight: 700;
+}
+
+// colonnes de stock : à droite, seuls les chiffres en gras (unité / contenant en normal)
+mat-header-cell.col-stock,
+mat-cell.col-stock {
+  justify-content: flex-end !important;
+  text-align: right !important;
+
+  .amount,
+  .amounts,
+  .th-label {
+    text-align: right !important;
+  }
+}
+.stock-num {
+  font-weight: 700;
+}
+@media (max-width: 600px) {
+  mat-header-cell.col-stock,
+  mat-cell.col-stock {
+    justify-content: flex-start !important;
+    text-align: left !important;
+  }
+}
+
+// lignes de formulaire (un seul bouton corbeille) : colonne Actions étroite
+mat-header-cell.col-line-actions,
+mat-cell.col-line-actions {
+  flex: 0 0 70px !important;
+  max-width: 70px !important;
+}
+
+// filtres dans l'en-tête des listes (toutes les listes, modèle des médicaments) :
+// champs blancs compacts, côte à côte, à la hauteur de la recherche ; l'en-tête s'agrandit
+// et passe à la ligne s'il y en a beaucoup
+.materialTableHeader {
+  .left {
+    height: auto;
+    min-height: 60px;
+  }
+
+  .header-buttons-left {
+    flex-wrap: wrap;
+    gap: 8px 0;
+
+    // anciens filtres enveloppés dans div.body > form > .row > div : à plat
+    li > .body {
+      padding: 0 !important;
+    }
+
+    li form .row {
+      margin: 0;
+      flex-wrap: nowrap;
+      gap: 8px 10px;
+
+      > div {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 10px;
+        width: auto;
+        padding: 0;
+        margin-bottom: 0 !important;
+      }
+    }
+  }
+
+  .tbl-hdr-filter {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 10px;
+  }
+
+  mat-form-field {
+    width: 190px !important;
+    margin: 0 0 0 10px !important;
+  }
+
+  // dans les anciens formulaires d'en-tête, l'écart vient du gap
+  li form .row > div > mat-form-field,
+  .tbl-hdr-filter mat-form-field {
+    margin-left: 0 !important;
+  }
+
+  .mat-mdc-form-field-subscript-wrapper {
+    display: none;
+  }
+
+  .tbl-spinner {
+    margin-top: 0;
+  }
+
+  .mat-mdc-text-field-wrapper .mat-mdc-form-field-infix {
+    min-height: 44px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .mat-mdc-text-field-wrapper .mat-mdc-floating-label {
+    top: 22px;
+  }
+
+  .mdc-text-field--outlined .mdc-notched-outline--upgraded .mdc-floating-label--float-above {
+    --mat-mdc-form-field-label-transform: translateY(-29px) scale(.75);
+    transform: var(--mat-mdc-form-field-label-transform);
+    // libellé à cheval sur le bord du champ : fond blanc pour rester lisible sur l'en-tête coloré
+    background: #fff;
+    padding: 0 6px;
+    border-radius: 4px;
+  }
+
+  .mat-mdc-select-arrow-wrapper {
+    height: 24px;
+  }
+
+  // interrupteurs, cases à cocher et groupes de boutons sur le fond coloré
+  .tbl-hdr-filter .mat-mdc-slide-toggle label,
+  .tbl-hdr-filter .mat-mdc-checkbox label {
+    color: #fff;
+  }
+
+  .tbl-hdr-filter .mat-mdc-checkbox .mdc-checkbox__native-control:enabled:not(:checked):not(:indeterminate) ~ .mdc-checkbox__background {
+    border-color: #fff;
+  }
+
+  .mat-button-toggle-group {
+    background: #fff;
+  }
+
+  .mat-button-toggle-appearance-standard .mat-button-toggle-label-content {
+    line-height: 42px;
+  }
+}
+
+body.classic-table-header .materialTableHeader .tbl-hdr-filter .mat-mdc-slide-toggle label,
+body.classic-table-header .materialTableHeader .tbl-hdr-filter .mat-mdc-checkbox label {
+  color: inherit;
+}
+
+body.classic-table-header .materialTableHeader .tbl-hdr-filter .mat-mdc-checkbox .mdc-checkbox__native-control:enabled:not(:checked):not(:indeterminate) ~ .mdc-checkbox__background {
+  border-color: rgba(0, 0, 0, .54);
+}
+
+@media (max-width: 600px) {
+  .materialTableHeader .tbl-hdr-filter {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .materialTableHeader .header-buttons-left li:has(> .body form) {
+    flex: 1 1 100%;
+  }
+
+  .materialTableHeader .header-buttons-left li form .row > div {
+    width: 100%;
+  }
+
+  .materialTableHeader mat-form-field {
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+}
+
+// boutons désactivés de l'en-tête coloré : grisés (le thème force sinon sa couleur)
+.materialTableHeader .theme-accent-btn:disabled,
+.materialTableHeader .theme-accent-btn.mat-mdc-button-disabled {
+  background-color: rgba(0, 0, 0, .12) !important;
+  color: rgba(0, 0, 0, .38) !important;
+  box-shadow: none !important;
+  cursor: default;
+
+  .mat-icon {
+    color: rgba(0, 0, 0, .38) !important;
   }
 }
