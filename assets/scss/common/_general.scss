@@ -410,3 +410,36 @@ textarea:-ms-input-placeholder {
     max-width: 100%;
   }
 }
+
+// Boutons d'action ronds (ajouter/rafraichir/rechercher...) dont la couleur
+// etait codee en dur en inline partout dans l'appli. Cette classe reprend
+// la meme couleur par defaut, mais suit desormais le theme choisi via les
+// surcharges .theme-<couleur> .theme-accent-btn dans chaque fichier de theme.
+//
+// Tant qu'aucun mat-*button color="..." n'est pose, Angular Material ajoute
+// sa propre classe .mat-unthemed (fond blanc) avec une specificite a 2
+// classes (ex: .mat-mdc-mini-fab.mat-unthemed) qui bat un simple
+// ".theme-accent-btn" a 1 classe. Il faut donc egaler cette specificite en
+// combinant .theme-accent-btn avec le type de bouton Material concerne.
+.mat-mdc-mini-fab.theme-accent-btn,
+.mat-mdc-fab.theme-accent-btn {
+  --mdc-fab-container-color: #4A90E2;
+  --mdc-fab-icon-color: #fff;
+  --mat-mdc-fab-color: #fff;
+}
+.mat-mdc-unelevated-button.theme-accent-btn {
+  --mdc-filled-button-container-color: #4A90E2;
+  --mdc-filled-button-label-text-color: #fff;
+}
+.mat-mdc-raised-button.theme-accent-btn {
+  --mdc-protected-button-container-color: #4A90E2;
+  --mdc-protected-button-label-text-color: #fff;
+}
+.theme-accent-btn {
+  background-color: #4A90E2;
+  color: #fff;
+
+  .mat-icon {
+    color: #fff;
+  }
+}

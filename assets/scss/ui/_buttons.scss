@@ -16,3 +16,25 @@
 .btn-space {
   margin-right: 10px !important;
 }
+
+// Les champs en subscriptSizing="dynamic" ne reservent plus d'espace sous
+// l'input : sans marge, Enregistrer / Annuler se collent au dernier champ.
+// Les formulaires classiques gardent leur espace de sous-titre, donc on ne
+// cible que ceux qui contiennent au moins un champ dynamique.
+form:has(.mat-mdc-form-field-subscript-dynamic-size) .example-button-row {
+  margin-top: 20px;
+}
+
+// bouton « Ajouter / Créer » avec libellé dans la barre d'outils des listes
+// (remplace l'ancien bouton rond « + ») ; couleur via .theme-accent-btn
+.tbl-add-btn.mat-mdc-raised-button {
+  height: 36px;
+  padding: 0 16px 0 12px;
+  border-radius: 18px;
+  white-space: nowrap;
+  font-weight: 600;
+
+  .mat-icon {
+    margin-right: 6px;
+  }
+}

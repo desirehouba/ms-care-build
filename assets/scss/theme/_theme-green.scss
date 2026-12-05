@@ -16,18 +16,7 @@
     }
   }
   .navbar.active {
-    // background-color: $theme-green !important;
-    background: #11998e; /* fallback for old browsers */
-    background: -webkit-linear-gradient(
-      to right,
-      #10bf52,
-      #11998e
-    ); /* Chrome 10-25, Safari 5.1-6 */
-    background: linear-gradient(
-      to right,
-      #10bf52,
-      #11998e
-    ); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    background: #11998e;
     -webkit-box-shadow: 0 1px 5px rgba(0, 0, 0, 0.25);
     -moz-box-shadow: 0 1px 5px rgba(0, 0, 0, 0.25);
     box-shadow: 0 1px 5px rgba(0, 0, 0, 0.25);
@@ -67,6 +56,9 @@
   }
 
   .sidebar {
+    background: #11998e;
+    border-right: 1px solid #11998e;
+
     .menu {
       .list {
         li {
@@ -174,6 +166,24 @@
 
   .nav-tabs > li > a:before {
     border-bottom: 2px solid $theme-green;
+  }
+
+  .cahier-tabs {
+    --cahier-accent: #11998e;
+  }
+
+  @include theme-primary-buttons(#11998e);
+
+  @include theme-accent-btn(#11998e);
+
+  @include theme-table-header(#11998e);
+
+  @include theme-about-dialog(#11998e);
+
+  @include theme-paginator(#11998e);
+
+  .settingPanelToggle {
+    background: #11998e;
   }
 }
 /*Logo Header Background Color*/

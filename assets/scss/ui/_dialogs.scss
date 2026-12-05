@@ -27,3 +27,309 @@
     padding: 5px 20px !important;
   }
 }
+
+/* ---------------------------------------------------------------------
+ * Dialog de confirmation de suppression (design "identite" partage par
+ * toute l'app). Un seul jeu de classes globales ici : chaque composant
+ * *-delete-dialog garde son propre .ts (service/endpoint de suppression
+ * specifique) mais son .html se contente d'utiliser ces classes, sans
+ * dupliquer de CSS composant par composant. Voir CLAUDE.md / la
+ * conversation qui a introduit ce design (dialogs/delete de matterGroups
+ * en premier) pour le contexte.
+ * ------------------------------------------------------------------- */
+body {
+  --del-surface: #ffffff;
+  --del-ink: #1c2536;
+  --del-ink-muted: #5b6478;
+  --del-line: #e4e9f2;
+  --del-danger: #e53935;
+  --del-danger-soft: rgba(229, 57, 53, 0.1);
+}
+body.dark {
+  --del-surface: #1a202e;
+  --del-ink: #eef1f8;
+  --del-ink-muted: #96a2b4;
+  --del-line: #333c52;
+  --del-danger: #f26a65;
+  --del-danger-soft: rgba(242, 106, 101, 0.15);
+}
+
+.del-dialog {
+  width: 28rem;
+  max-width: 90vw;
+  background: var(--del-surface);
+}
+
+.del-banner {
+  background: var(--del-danger-soft);
+  border-bottom: 1px solid var(--del-line);
+  padding: 1.1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.del-icon {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--del-danger);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.del-main { flex: 1; min-width: 0; }
+
+.del-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--del-ink);
+  text-transform: capitalize;
+}
+
+.del-close {
+  flex: none;
+  align-self: flex-start;
+  color: var(--del-ink-muted);
+}
+
+.del-content {
+  padding: 1.5rem !important;
+}
+
+.del-target {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--del-ink);
+  background: var(--del-surface);
+  border: 1px solid var(--del-line);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+
+.del-actions {
+  padding: 0 1.5rem 1.5rem !important;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.del-btn-cancel,
+.del-btn-confirm {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 8px;
+  padding: 0.55rem 1.2rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+.del-btn-cancel {
+  background: transparent;
+  color: var(--del-ink-muted);
+  border: 1.5px solid var(--del-line);
+}
+.del-btn-confirm {
+  background: var(--del-danger);
+  color: #ffffff;
+  border: none;
+}
+.del-btn-cancel:disabled,
+.del-btn-confirm:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* ---------------------------------------------------------------------
+ * Dialog "about" (design "identite" partage par toute l'app). Meme
+ * principe que .del-* juste au-dessus : classes globales, chaque
+ * composant about-*.ts garde sa propre logique (champs affiches, photo
+ * ou non), le .html se contente d'utiliser ces classes. Le bandeau
+ * .about-identity reste en bleu fixe (choix delibere, coherent sur tous
+ * les about deja faits : homework, schoolSupply, matterGroups, cashin,
+ * invoice...) ; seule la couleur d'accent des labels/titres suit le
+ * theme via --about-accent (mixin theme-about-dialog, un appel par
+ * theme dans _theme-*.scss).
+ *
+ * Pour des proportions de colonnes personnalisees sur une ligne de
+ * champs (ex. 40%/20%/20%/20%), poser un style inline sur
+ * .about-field-grid : style="grid-template-columns: 4fr 2fr 2fr 2fr" —
+ * le media query mobile ci-dessous la neutralise en dessous de 640px.
+ * ------------------------------------------------------------------- */
+body {
+  --about-surface: #ffffff;
+  --about-surface-2: #eef2f8;
+  --about-ink: #1c2536;
+  --about-ink-muted: #5b6478;
+  --about-ink-faint: #8992a6;
+  --about-line: #e4e9f2;
+  --about-accent: #4A90E2;
+}
+body.dark {
+  --about-surface: #1a202e;
+  --about-surface-2: #232b3e;
+  --about-ink: #eef1f8;
+  --about-ink-muted: #96a2b4;
+  --about-ink-faint: #6b7691;
+  --about-line: #333c52;
+}
+
+.about-dialog {
+  width: 70rem;
+  max-width: 95vw;
+  background: var(--about-surface);
+}
+
+.about-identity {
+  background: #4A90E2;
+  border-bottom: 1px solid var(--about-line);
+  padding: 1.1rem 1.75rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.about-avatar {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  flex: none;
+  object-fit: cover;
+  border: 2px solid #ffffff;
+  padding: 2px;
+  background: var(--about-surface);
+  cursor: pointer;
+}
+.about-avatar:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.about-identity-main { min-width: 0; flex: 1; }
+
+.about-identity-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.about-identity-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+.about-identity-meta .about-sep { color: rgba(255, 255, 255, 0.6); }
+
+.about-close {
+  flex: none;
+  align-self: flex-start;
+  color: #ffffff;
+}
+
+.about-content {
+  padding: 0 !important;
+  max-height: 60vh;
+}
+
+.about-panel { padding: 2.25rem 2.5rem 2.5rem; }
+
+.about-cluster + .about-cluster { margin-top: 1.5rem; }
+
+.about-cluster-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--about-accent);
+  margin: 0 0 0.7rem;
+}
+
+// texte long (description, réponse…) : garde les retours à la ligne
+.about-text {
+  white-space: pre-line;
+  line-height: 1.55;
+  color: var(--about-ink);
+}
+
+.about-field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1.1rem 1.5rem;
+}
+
+.about-field {
+  padding: 0.35rem 0;
+}
+.about-field label {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--about-accent);
+  margin-bottom: 0.25rem;
+}
+.about-field .about-value {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--about-ink);
+  line-height: 1.35;
+  min-height: 1.3em;
+}
+.about-field .about-value.numeric { font-variant-numeric: tabular-nums; }
+
+.about-divider {
+  height: 1px;
+  background: var(--about-line);
+  border: none;
+  margin: 1.5rem 0 0;
+}
+
+@media (max-width: 640px) {
+  .about-identity,
+  .about-panel {
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+  }
+  .about-identity { flex-wrap: wrap; }
+  .about-field-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ---------------------------------------------------------------------
+ * Fiches "about" sur mesure (facture, encaissement, labo, soins...) : elles
+ * gardent leur contenu et leurs onglets, mais leur en-tete .about-header
+ * prend le bandeau bleu de .about-identity (design ms-school). Selecteurs
+ * prefixes par body pour passer devant les styles des composants.
+ * ------------------------------------------------------------------- */
+body .about-dialog > .about-header {
+  background: #4A90E2;
+  border-bottom: 1px solid var(--about-line);
+  padding: 1.1rem 1.75rem;
+  color: #ffffff;
+}
+body .about-dialog > .about-header :is([class*="-name"], [class*="-title"], [class*="-ref"],
+  [class*="-number"], [class*="-sub"], [class*="-meta"], .meta-chip, .meta-sep) {
+  color: #ffffff !important;
+}
+body .about-dialog > .about-header :is([class*="-meta"], [class*="-sub"], .meta-chip, .meta-sep) {
+  opacity: 0.9;
+}
+body .about-dialog > .about-header :is(.header-left > [class$="-icon"], .mat-icon-box, .patient-avatar) {
+  background: #ffffff;
+}
+body .about-dialog > .about-header .about-close {
+  color: #ffffff !important;
+}
+body .about-dialog {
+  background: var(--about-surface);
+}

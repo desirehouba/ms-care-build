@@ -1,5 +1,138 @@
-﻿//Theme white
-$btns-color-white: #59068d;
+﻿// Recolore les boutons Angular Material "primary" (mat-raised-button,
+// mat-flat-button, mat-button, mat-mini-fab/fab, mat-icon-button) pour
+// suivre la couleur du theme choisi au lieu du bleu indigo par defaut
+// du theme Material pre-construit. Un seul appel par theme retouche
+// tous les boutons "color=primary" de l'appli, sans toucher aux fichiers
+// de composants.
+@mixin theme-primary-buttons($color, $text: #fff) {
+  .mat-mdc-raised-button.mat-primary {
+    --mdc-protected-button-container-color: #{$color};
+    --mdc-protected-button-label-text-color: #{$text};
+  }
+  .mat-mdc-unelevated-button.mat-primary {
+    --mdc-filled-button-container-color: #{$color};
+    --mdc-filled-button-label-text-color: #{$text};
+  }
+  .mat-mdc-button.mat-primary {
+    --mdc-text-button-label-text-color: #{$color};
+  }
+  .mat-mdc-outlined-button.mat-primary {
+    --mdc-outlined-button-label-text-color: #{$color};
+  }
+  .mat-mdc-mini-fab.mat-primary,
+  .mat-mdc-fab.mat-primary {
+    --mdc-fab-container-color: #{$color};
+    --mdc-fab-icon-color: #{$text};
+    --mat-mdc-fab-color: #{$text};
+  }
+  .mat-mdc-icon-button.mat-primary {
+    --mdc-icon-button-icon-color: #{$color};
+  }
+}
+
+// Meme principe que theme-primary-buttons, mais pour les boutons d'action
+// ronds (classe .theme-accent-btn) qui n'ont pas de color="primary" pose et
+// recoivent donc .mat-unthemed de la part d'Angular Material (specificite
+// a 2 classes) : il faut egaler cette specificite pour gagner la cascade.
+@mixin theme-accent-btn($color, $text: #fff) {
+  .mat-mdc-mini-fab.theme-accent-btn,
+  .mat-mdc-fab.theme-accent-btn {
+    --mdc-fab-container-color: #{$color};
+    --mdc-fab-icon-color: #{$text};
+    --mat-mdc-fab-color: #{$text};
+  }
+  .mat-mdc-unelevated-button.theme-accent-btn {
+    --mdc-filled-button-container-color: #{$color};
+    --mdc-filled-button-label-text-color: #{$text};
+  }
+  .mat-mdc-raised-button.theme-accent-btn {
+    --mdc-protected-button-container-color: #{$color};
+    --mdc-protected-button-label-text-color: #{$text};
+  }
+  .theme-accent-btn {
+    background-color: #{$color};
+    color: #{$text};
+
+    .mat-icon {
+      color: #{$text};
+    }
+  }
+}
+
+// Colore la barre d'outils au-dessus des tableaux (titre, recherche,
+// boutons ronds add/refresh/colonnes/export) avec la couleur du theme
+// actif : fond plein colore, texte/icone de recherche en blanc, et
+// boutons ronds inverses (fond blanc, icone couleur du theme) pour
+// rester lisibles sur un fond de la meme teinte. Un seul appel par
+// theme retouche tous les `.materialTableHeader` de l'appli.
+//
+// Le selecteur exclut `.classic-table-header` (ajoutee sur <body> par le
+// bouton "Classic" du panneau de reglages, voir right-sidebar.component.ts)
+// pour laisser l'utilisateur revenir a l'ancien entete gris sans avoir a
+// choisir un theme different : `&` designe ici `.theme-<couleur>`, deja
+// posee sur <body> par selectTheme(), donc `&:not(.classic-table-header)`
+// cible bien le meme element body tant que ce mode classique n'est pas actif.
+@mixin theme-table-header($color, $text: #fff) {
+  &:not(.classic-table-header) .materialTableHeader {
+    background-color: #{$color};
+
+    .tbl-title h2 {
+      color: #{$text};
+    }
+
+    .search-icon {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    ::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .mat-mdc-mini-fab.theme-accent-btn,
+    .mat-mdc-fab.theme-accent-btn {
+      --mdc-fab-container-color: #{$text};
+      --mdc-fab-icon-color: #{$color};
+      --mat-mdc-fab-color: #{$color};
+    }
+
+    .theme-accent-btn {
+      background-color: #{$text};
+      color: #{$color};
+
+      .mat-icon {
+        color: #{$color};
+      }
+
+      .mat-icon.col-white {
+        color: #{$color} !important;
+      }
+    }
+  }
+}
+
+// Fait suivre au design "identite" des dialogs "about" (bandeau + labels +
+// titres de cluster, voir .about-* dans ui/_dialogs.scss) la couleur du
+// theme choisi, comme theme-table-header. Le bandeau lui-meme reste bleu
+// fixe (decision volontaire, coherente sur tous les about deja faits) :
+// seule la variable --about-accent (labels de champ, titres de cluster)
+// change avec le theme.
+@mixin theme-about-dialog($color) {
+  --about-accent: #{$color};
+}
+
+// Met en avant les informations du paginateur des tableaux ("Items per
+// page", "1 - 10 of 33") avec la couleur du theme actif, en gras.
+@mixin theme-paginator($color) {
+  .mat-mdc-paginator-range-label,
+  .mat-mdc-paginator-page-size-label,
+  .mat-mdc-paginator-page-size-select .mat-mdc-select-value {
+    color: #{$color};
+    font-weight: 600;
+  }
+}
+
+//Theme white
+$btns-color-white: #4A90E2;
 $theme-white: #fff;
 $theme-white-active-color: #00bcd4;
 $theme-white-sidemenu-active-color: #ffffff;
@@ -60,24 +193,6 @@ $theme-purple-menu-list-active: rgba(0, 0, 0, 0);
 $theme-purple-menu-list-toggled: rgba(0, 0, 0, 0);
 $theme-purple-menu-list-submenu: rgba(0, 0, 0, 0);
 
-//Theme Blue
-$theme-blue: #03a9f3;
-$theme-blue-legal-bg: #fff;
-$theme-blue-bar: #fff;
-$theme-blue-navbar-brand: #fff;
-$theme-blue-navbar-brand_active: #fff;
-$theme-blue-navbar-brand_hover: #fff;
-$theme-blue-navbar-brand_focus: #fff;
-$theme-blue-nav-anchor: #fff;
-$theme-blue-nav-anchor_hover: rgba(0, 0, 0, 0);
-$theme-blue-nav-anchor_focus: rgba(0, 0, 0, 0);
-$theme-blue-nav-anchor-opened: rgba(0, 0, 0, 0);
-$theme-blue-nav-anchor-opened_hover: rgba(0, 0, 0, 0);
-$theme-blue-nav-anchor-opened_focus: rgba(0, 0, 0, 0);
-$theme-blue-menu-list-active: rgba(0, 0, 0, 0);
-$theme-blue-menu-list-toggled: rgba(0, 0, 0, 0);
-$theme-blue-menu-list-submenu: rgba(0, 0, 0, 0);
-
 //Theme Cyan
 $theme-cyan: #01d8da;
 $theme-cyan-legal-bg: #fff;
@@ -131,3 +246,21 @@ $theme-orange-nav-anchor-opened_focus: rgba(0, 0, 0, 0);
 $theme-orange-menu-list-active: rgba(0, 0, 0, 0);
 $theme-orange-menu-list-toggled: rgba(0, 0, 0, 0);
 $theme-orange-menu-list-submenu: rgba(0, 0, 0, 0);
+
+//Theme Blue
+$theme-blue: #03a9f3;
+$theme-blue-legal-bg: #fff;
+$theme-blue-bar: #fff;
+$theme-blue-navbar-brand: #fff;
+$theme-blue-navbar-brand_active: #fff;
+$theme-blue-navbar-brand_hover: #fff;
+$theme-blue-navbar-brand_focus: #fff;
+$theme-blue-nav-anchor: #fff;
+$theme-blue-nav-anchor_hover: rgba(0, 0, 0, 0);
+$theme-blue-nav-anchor_focus: rgba(0, 0, 0, 0);
+$theme-blue-nav-anchor-opened: rgba(0, 0, 0, 0);
+$theme-blue-nav-anchor-opened_hover: rgba(0, 0, 0, 0);
+$theme-blue-nav-anchor-opened_focus: rgba(0, 0, 0, 0);
+$theme-blue-menu-list-active: rgba(0, 0, 0, 0);
+$theme-blue-menu-list-toggled: rgba(0, 0, 0, 0);
+$theme-blue-menu-list-submenu: rgba(0, 0, 0, 0);

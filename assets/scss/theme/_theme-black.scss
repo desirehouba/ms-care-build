@@ -17,12 +17,7 @@
   }
 
   .navbar.active {
-    background: #485563;
-    /* fallback for old browsers */
-    background: -webkit-linear-gradient(to right, #1c212d, #1a202e);
-    /* Chrome 10-25, Safari 5.1-6 */
-    background: linear-gradient(to right, #1c212d, #1a202e);
-    /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    background: $theme-black;
     -webkit-box-shadow: 0 1px 5px rgba(0, 0, 0, 0.25);
     -moz-box-shadow: 0 1px 5px rgba(0, 0, 0, 0.25);
     box-shadow: 0 1px 5px rgba(0, 0, 0, 0.25);
@@ -95,6 +90,9 @@
   }
 
   .sidebar {
+    background-color: $theme-black;
+    border-right: 1px solid $theme-black;
+
     .menu {
       .list {
         li {
@@ -222,6 +220,35 @@
 
   .nav-tabs > li > a:before {
     border-bottom: 2px solid $theme-black;
+  }
+
+  .cahier-tabs {
+    --cahier-accent: #{$theme-black};
+  }
+
+  @include theme-primary-buttons($theme-black);
+
+  @include theme-accent-btn($theme-black);
+
+  @include theme-table-header($theme-black);
+
+  @include theme-about-dialog($theme-black);
+
+  // mode sombre : l'accent noir (#1a202e) est la couleur du fond sombre, tout
+  // texte / liseré dans la couleur du thème deviendrait invisible -> on passe
+  // sur le bleu-gris déjà utilisé par ce thème pour ses boutons
+  &.dark {
+    --about-accent: #{$theme-black-button-color};
+
+    .cahier-tabs {
+      --cahier-accent: #{$theme-black-button-color};
+    }
+  }
+
+  @include theme-paginator($theme-black);
+
+  .settingPanelToggle {
+    background: $theme-black;
   }
 }
 

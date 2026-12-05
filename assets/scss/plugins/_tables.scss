@@ -556,6 +556,18 @@ tr.group:hover {
   }
 }
 
+/* Certains tableaux ont un mini-formulaire de filtres (mat-select) integre
+   directement dans .materialTableHeader (ex. all-assessments). Une fois le
+   fond du header colore selon le theme (voir theme-table-header dans
+   _theme-color-variables.scss), le fond gris par defaut de ces champs
+   jure ; on les force en blanc. Desactive en mode "Classic" (voir le
+   panneau de reglages / right-sidebar.component.ts) ou le header reste gris. */
+body:not(.classic-table-header) .materialTableHeader .mat-mdc-text-field-wrapper {
+  background-color: #ffffff;
+  // meme arrondi que le contour outline, sinon les coins blancs carres depassent
+  border-radius: var(--mdc-outlined-text-field-container-shape, 4px);
+}
+
 .materialTableHeader {
   padding: 10px 20px;
   -webkit-box-align: center;
@@ -855,10 +867,36 @@ tr.group:hover {
 .medicine-list td {
   padding: 0.4rem;
 }
+// texte sur une seule ligne, coupe avec des ... : le span doit etre un bloc
+// et la cellule (element flex) doit pouvoir retrecir sous la taille du texte
 mat-cell > span.truncate-text {
+  display: block;
+  min-width: 0;
   text-overflow: ellipsis;
   overflow: hidden;
   white-space: nowrap;
+}
+mat-cell:has(> span.truncate-text) {
+  min-width: 0;
+}
+
+// conventions des tableaux de liste (partagées par tous les rôles) :
+// colonne Actions étroite, titre + boutons centrés (une mat-cell est un flex :
+// text-align ne suffit pas, il faut justify-content)
+mat-header-cell.header-center,
+mat-cell.header-center {
+  justify-content: center;
+  text-align: center;
+}
+mat-header-cell.col-actions,
+mat-cell.col-actions {
+  // !important : l'emporte sur une largeur locale posée sur la même cellule (ex. .taille)
+  flex: 0.34 !important;
+}
+// montants en gras
+mat-cell .strong,
+mat-cell.strong {
+  font-weight: 700;
 }
 .export-button {
   cursor: pointer;
@@ -904,5 +942,41 @@ mat-cell > span.truncate-text {
   }
   .tbl-col-width-per-5 {
     max-width: 100%;
+  }
+}
+
+/* Tooltip affichant le texte complet d'une cellule coupee (ex. description
+   des requetes au-dela de 150 caracteres) : plus large et respecte les
+   retours a la ligne. */
+.mat-mdc-tooltip.description-tooltip .mdc-tooltip__surface {
+  max-width: 420px;
+  white-space: pre-line;
+  text-align: left;
+}
+
+/* Boutons d'export Excel / PDF (mat-stroked-button) partages par les ecrans
+   de caisse, statistiques et insolvables :
+   <button mat-stroked-button class="export-btn excel"><mat-icon>grid_on</mat-icon> Excel</button>
+   <button mat-stroked-button class="export-btn pdf"><mat-icon>picture_as_pdf</mat-icon> PDF</button> */
+.export-btn {
+  font-weight: 700;
+
+  &.excel {
+    color: #1D7A45 !important;
+    border-color: #9FD3B5 !important;
+  }
+
+  &.pdf {
+    color: #C2410C !important;
+    border-color: #F5C2A8 !important;
+  }
+}
+
+// le bouton « Ajouter / Créer » a maintenant un libellé : au-dessus du mobile, le bloc
+// des boutons prend la largeur de son contenu au lieu d'être bridé à 20 %
+@media (min-width: 601px) {
+  .materialTableHeader .right {
+    flex: 0 0 auto;
+    max-width: none;
   }
 }

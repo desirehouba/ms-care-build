@@ -28,6 +28,32 @@
   .mat-table {
     min-width: 800px;
   }
+  // Sur mobile, le bloc droit (ADD/REFRESH/export...) etait limite a
+  // max-width:20% pendant que le bloc gauche (titre+recherche+filtres, en
+  // largeur fixe non wrappable) prenait toute la place restante : les
+  // boutons d'action (ex: ADD) se retrouvaient invisibles/coupes.
+  .materialTableHeader {
+    .left,
+    .center,
+    .right {
+      flex: 0 0 100%;
+      max-width: 100%;
+      height: auto;
+      text-align: left;
+    }
+
+    .header-buttons-left,
+    .tbl-export-btn {
+      flex-wrap: wrap;
+      height: auto;
+      float: none;
+    }
+
+    .header-buttons-left .tbl-search-box input.search-field {
+      width: 100%;
+      max-width: 200px;
+    }
+  }
 }
 
 @media (max-width: 799px) {

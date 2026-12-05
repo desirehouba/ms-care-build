@@ -27,3 +27,82 @@
   padding: 15px;
   position: relative;
 }
+
+/* ---------- Style commun "feuilles/onglets de classeur" ----------
+   Utilise par tous les mat-tab-group "hub" (Budgets, Bourses,
+   Pensions & Frais, Transports scolaires, Depenses & Paie, Types
+   d'evaluation, Insolvables/Solvables) : ajouter la classe
+   "cahier-tabs" sur le <mat-tab-group> suffit, plus besoin de
+   dupliquer ce bloc dans le .scss de chaque composant. */
+.cahier-tabs {
+  // couleur du thème actif (posée sur <body> par chaque thème, voir
+  // theme-about-dialog) et bordures qui suivent le mode clair / sombre
+  --cahier-line: var(--about-line, #e4e9f2);
+  --cahier-accent: var(--about-accent, #4A90E2);
+  // texte + liseré de l'onglet actif (posé sur le fond de la page)
+  --cahier-active: var(--cahier-accent);
+}
+// en sombre, l'onglet actif est sur fond sombre : on éclaircit la couleur du
+// thème pour qu'elle reste lisible (le thème noir a un accent quasi noir)
+body.dark .cahier-tabs {
+  --cahier-active: color-mix(in srgb, var(--cahier-accent) 45%, #ffffff);
+}
+
+.cahier-tabs > .mat-mdc-tab-header .mdc-tab {
+  height: 44px !important;
+}
+
+.cahier-tabs > .mat-mdc-tab-header {
+  border-bottom: 1px solid var(--cahier-line);
+  padding: 0;
+  --mat-tab-header-label-text-size: 0.85rem;
+}
+
+.cahier-tabs > .mat-mdc-tab-header .mdc-tab-indicator__content--underline {
+  display: none;
+}
+
+.cahier-tabs > .mat-mdc-tab-header .mdc-tab {
+  flex-grow: 1;
+  flex-basis: 0;
+  padding: 0 1.35rem;
+  margin-right: 0.4rem;
+  border: none;
+  border-radius: 10px 10px 0 0;
+  background: var(--cahier-accent);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.cahier-tabs > .mat-mdc-tab-header .mdc-tab:first-child {
+  margin-left: 0;
+}
+
+.cahier-tabs > .mat-mdc-tab-header .mdc-tab:last-child {
+  margin-right: 0;
+}
+
+.cahier-tabs > .mat-mdc-tab-header .mdc-tab:hover {
+  background: color-mix(in srgb, var(--cahier-accent) 85%, black 15%);
+}
+
+.cahier-tabs > .mat-mdc-tab-header .mdc-tab .mdc-tab__text-label {
+  color: #fff;
+  font-weight: 600;
+}
+
+.cahier-tabs > .mat-mdc-tab-header .mdc-tab.mdc-tab--active {
+  background: var(--about-surface, #fff);
+  border: 1px solid var(--cahier-line);
+  border-top: 2px solid var(--cahier-active);
+  border-bottom: none;
+  margin-bottom: -1px;
+}
+
+.cahier-tabs > .mat-mdc-tab-header .mdc-tab.mdc-tab--active .mdc-tab__text-label {
+  color: var(--cahier-active);
+}
+
+.cahier-tabs > .mat-mdc-tab-header .mdc-tab-ripple,
+.cahier-tabs > .mat-mdc-tab-header .mat-ripple-element {
+  background-color: color-mix(in srgb, var(--cahier-accent) 12%, transparent);
+}

@@ -16,19 +16,7 @@
     }
   }
   .navbar.active {
-    // background-color: $theme-orange !important;
-    background: #fc4a1a; /* fallback for old browsers */
-    background: -webkit-linear-gradient(
-      to right,
-      #ea581e,
-      #ff8a61
-    ); /* Chrome 10-25, Safari 5.1-6 */
-    background: linear-gradient(
-      to right,
-      #ea581e,
-      #ff8a61
-    ); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
-
+    background: #fc4a1a;
     -webkit-box-shadow: 0 1px 5px rgba(0, 0, 0, 0.25);
     -moz-box-shadow: 0 1px 5px rgba(0, 0, 0, 0.25);
     box-shadow: 0 1px 5px rgba(0, 0, 0, 0.25);
@@ -68,6 +56,9 @@
   }
 
   .sidebar {
+    background: #fc4a1a;
+    border-right: 1px solid #fc4a1a;
+
     .menu {
       .list {
         li {
@@ -175,6 +166,24 @@
 
   .nav-tabs > li > a:before {
     border-bottom: 2px solid $theme-orange;
+  }
+
+  .cahier-tabs {
+    --cahier-accent: #fc4a1a;
+  }
+
+  @include theme-primary-buttons(#fc4a1a);
+
+  @include theme-accent-btn(#fc4a1a);
+
+  @include theme-table-header(#fc4a1a);
+
+  @include theme-about-dialog(#fc4a1a);
+
+  @include theme-paginator(#fc4a1a);
+
+  .settingPanelToggle {
+    background: #fc4a1a;
   }
 }
 /*Logo Header Background Color*/

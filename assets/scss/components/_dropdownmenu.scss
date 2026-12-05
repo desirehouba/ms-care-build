@@ -307,3 +307,16 @@
 .lang-item-menu .mat-mdc-menu-content {
   padding: 0px;
 }
+
+// Menu de selection de section/departement dans le header : la largeur fixe
+// de .profile-menu (200px) laisse un grand espace vide apres les noms
+// courts (Anglophone, Francophone...) et fait passer "Tous l'etablissement"
+// sur 2 lignes. On laisse ce menu s'adapter a son contenu a la place.
+.section-select-menu {
+  width: auto !important;
+  max-width: max-content !important;
+  min-width: 160px;
+}
+.lang-item-menu .mat-mdc-menu-content {
+  padding: 0px;
+}

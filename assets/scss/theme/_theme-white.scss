@@ -57,7 +57,6 @@
       color: $theme-white-navbar-brand_focus;
     }
   }
-
   .nav {
     > li {
       > a {
@@ -88,14 +87,6 @@
     }
   }
 
-  .taille {
-    max-width: 10%;
-  }
-
-  .tailles {
-    max-width: 15%;
-  }
-
   .bars {
     color: $theme-white-bar;
   }
@@ -104,7 +95,16 @@
   color: $btns-color-white;
  }
 
+ .no-results {
+  color:  red;
+  margin-top: 2rem;
+  text-align: center;
+ }
+
   .sidebar {
+    background-color: #4A90E2;
+    border-right: 1px solid #4A90E2;
+
     .menu {
       .list {
         li {
@@ -248,12 +248,30 @@
     border-bottom: 2px solid $theme-white-active-color;
   }
 
+  .cahier-tabs {
+    --cahier-accent: #4A90E2;
+  }
+
   .search-box input#search {
     color: gray;
     background: #edecec;
   }
   .settingSidebar ul.choose-theme li.active div::after {
     color: #000;
+  }
+
+  @include theme-primary-buttons(#4A90E2);
+
+  @include theme-accent-btn(#4A90E2);
+
+  @include theme-table-header(#4A90E2);
+
+  @include theme-about-dialog(#4A90E2);
+
+  @include theme-paginator(#4A90E2);
+
+  .settingPanelToggle {
+    background: #4A90E2;
   }
 }
 
@@ -279,4 +297,187 @@
 
 .mat-vertical-content {
   padding: 0 0px 24px 24px !important;
+}
+
+
+
+.mdc-floating-label--required:not(.mdc-floating-label--hide-required-marker)::after {
+  margin-left: 2px;
+  margin-right: 0px;
+  content: "*";
+  color: red !important;
+}
+
+/* 
+$my-primary: mat.define-palette((
+  50:  #e3f2fd,
+  100: #bbdefb,
+  200: #90caf9,
+  300: #64b5f6,
+  400: #42a5f5,
+  500: #1e88e5, // 👈 TA couleur principale
+  600: #1976d2,
+  700: #1565c0,
+  800: #0d47a1,
+  900: #0b3c91,
+  contrast: (
+    500: white
+  )
+));
+
+$my-accent: mat.define-palette(mat.$pink-palette);
+$my-warn: mat.define-palette(mat.$red-palette);
+
+ 
+$my-theme: mat.define-light-theme((
+  color: (
+    primary: $my-primary,
+    accent: $my-accent,
+    warn: $my-warn,
+  )
+));
+
+ 
+@include mat.all-component-themes($my-theme); */
+
+
+/* =====================================================================
+ * Sidebar — menus actifs, version « A · Pastille blanche »
+ * (maquette : https://claude.ai/artifact/Va49syVBLVyMx1mHcW18pb)
+ * - parent ouvert : fond blanc translucide arrondi + flèche qui pivote
+ * - sous-menus reliés au parent par une ligne verticale
+ * - sous-menu actif : pastille blanche, texte bleu gras, point bleu
+ * ===================================================================== */
+.theme-white .sidebar .menu .list {
+  // survol de tous les liens (hors élément actif)
+  li > a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    text-decoration: none;
+  }
+
+  // menu sans sous-menu actif (ex. Tableau de bord)
+  > li.active-top > a.menu-top {
+    background-color: rgba(255, 255, 255, 0.22);
+    font-weight: 600;
+  }
+
+  // parent ouvert (ex. Comptabilité)
+  > li.active > a.menu-toggle {
+    background-color: rgba(255, 255, 255, 0.16);
+    span {
+      font-weight: 600;
+    }
+  }
+
+  // flèche à la place du « + / – » : à droite fermé, en bas ouvert
+  .menu-toggle {
+    &:before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      top: calc(50% - 6px);
+      right: 20px;
+      font-size: 0;
+      border-right: 2px solid rgba(255, 255, 255, 0.85);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.85);
+      transform: rotate(-45deg) !important;
+      transition: transform 0.2s ease;
+    }
+    &:after {
+      content: none;
+    }
+  }
+  .active > .menu-toggle:before,
+  .search-open > .menu-toggle:before {
+    border-color: #fff;
+    transform: rotate(45deg) !important;
+  }
+
+  // sous-menus : ligne verticale qui les relie au parent
+  > li > ul.ml-menu {
+    position: relative;
+    margin: 4px 0 8px;
+
+    &:before {
+      content: '';
+      position: absolute;
+      left: 31px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      border-radius: 1px;
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    > li {
+      background-color: transparent;
+
+      > a {
+        margin: 2px 10px 0 42px;
+        padding: 4px 12px 4px 27px;
+        border-radius: 9px;
+        color: rgba(255, 255, 255, 0.92);
+      }
+    }
+  }
+
+  // l'ancien fond gris du sous-menu actif disparaît
+  .active .ml-menu .active {
+    background-color: transparent;
+  }
+
+  // sous-menu actif (tous niveaux, liens sans sous-menu) : pastille blanche
+  .ml-menu li.active > a:not(.ml-sub-menu):not(.ml-sub-menu2):not(.ml-sub-menu3),
+  .ml-menu-2 li.active > a:not(.ml-sub-menu2):not(.ml-sub-menu3),
+  .ml-menu-3 li.active > a:not(.ml-sub-menu3) {
+    background-color: #fff;
+    color: #0a6ea8;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(8, 60, 100, 0.25);
+
+    &:before {
+      content: '';
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4A90E2;
+      transform: translateY(-50%);
+      opacity: 1;
+    }
+
+    &:hover {
+      background-color: #fff;
+    }
+  }
+}
+
+// sidebar repliée (icônes seules) : ni flèche ni ligne verticale
+.theme-white.side-closed:not(.side-closed-hover) .sidebar .menu .list {
+  .menu-toggle:before {
+    display: none;
+  }
+  > li > ul.ml-menu:before {
+    display: none;
+  }
+}
+
+// sidebar repliée ouverte au survol : l'ancien « + / – » reviendrait, on garde la flèche
+.theme-white.side-closed.side-closed-hover .sidebar .menu .list li .menu-toggle {
+  &:before {
+    content: '';
+  }
+  &:after {
+    content: none;
+  }
+
+  .taille {
+    max-width: 10%;
+  }
+
+  .tailles {
+    max-width: 15%;
+  }
 }
