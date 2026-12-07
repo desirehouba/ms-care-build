@@ -906,8 +906,8 @@ mat-cell.mat-column-actions {
 // assez large pour que les boutons tiennent sur UNE ligne (environ le double de l'ancienne)
 mat-header-cell.mat-column-actions:not(.col-rx-actions):not(.col-line-actions),
 mat-cell.mat-column-actions:not(.col-rx-actions):not(.col-line-actions) {
-  flex: 0 0 220px !important;
-  max-width: 220px !important;
+  flex: 0 0 160px !important;
+  max-width: 160px !important;
 }
 mat-cell.mat-column-actions {
   flex-wrap: nowrap;
@@ -1092,9 +1092,35 @@ mat-cell.col-line-actions {
 // champs blancs compacts, côte à côte, à la hauteur de la recherche ; l'en-tête s'agrandit
 // et passe à la ligne s'il y en a beaucoup
 .materialTableHeader {
-  .left {
+  // hauteur libre (filtres sur plusieurs lignes) mais contenu centré verticalement comme
+  // dans ms-school (hauteur fixe 60px) : sans ça la marge basse du <ul> remonte le titre
+  .left,
+  .right {
     height: auto;
     min-height: 60px;
+    display: flex;
+    align-items: center;
+  }
+
+  .right {
+    justify-content: flex-end;
+  }
+
+  .header-buttons-left,
+  .tbl-export-btn {
+    margin-top: 0;
+    margin-bottom: 0;
+    min-height: 60px;
+    height: auto;
+  }
+
+  .header-buttons-left .tbl-title h2 {
+    margin: 0;
+  }
+
+  // titres traduits parfois en minuscule (« liste des admissions ») : première lettre en capitale
+  .header-buttons-left .tbl-title h2::first-letter {
+    text-transform: uppercase;
   }
 
   .header-buttons-left {
@@ -1149,17 +1175,17 @@ mat-cell.col-line-actions {
   }
 
   .mat-mdc-text-field-wrapper .mat-mdc-form-field-infix {
-    min-height: 44px;
-    padding-top: 10px;
-    padding-bottom: 10px;
+    min-height: 48px;
+    padding-top: 12px;
+    padding-bottom: 12px;
   }
 
   .mat-mdc-text-field-wrapper .mat-mdc-floating-label {
-    top: 22px;
+    top: 24px;
   }
 
   .mdc-text-field--outlined .mdc-notched-outline--upgraded .mdc-floating-label--float-above {
-    --mat-mdc-form-field-label-transform: translateY(-29px) scale(.75);
+    --mat-mdc-form-field-label-transform: translateY(-31px) scale(.75);
     transform: var(--mat-mdc-form-field-label-transform);
     // libellé à cheval sur le bord du champ : fond blanc pour rester lisible sur l'en-tête coloré
     background: #fff;
@@ -1229,5 +1255,127 @@ body.classic-table-header .materialTableHeader .tbl-hdr-filter .mat-mdc-checkbox
 
   .mat-icon {
     color: rgba(0, 0, 0, .38) !important;
+  }
+}
+
+// filtres (patient, spécialiste, statut…) dans le bloc blanc à droite du filtre par date
+.entete > .ldb-filters {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  .ldb-filter {
+    flex: 1 1 200px;
+    min-width: 160px;
+  }
+  .ldb-filter .mat-mdc-form-field {
+    width: 100%;
+  }
+  .mat-mdc-form-field-subscript-wrapper {
+    display: none;
+  }
+}
+@media (max-width: 991px) {
+  .entete > .ldb-filters {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+}
+
+// carte des dates (bandeau au-dessus des listes) : contenu centré verticalement,
+// mêmes marges que le bloc des filtres / totaux à côté
+.entete > .card.date1 {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  > .w100 > form > .row {
+    align-items: center;
+    margin-top: 0;
+    margin-bottom: 0;
+    // champs empilés (écran < 1200px) : pas collés
+    row-gap: 8px;
+  }
+  .mat-mdc-form-field {
+    margin-bottom: 0 !important;
+  }
+  .mat-mdc-form-field-subscript-wrapper {
+    display: none;
+  }
+  .mag {
+    padding-top: 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 0;
+  }
+}
+.entete > .card.date {
+  align-self: stretch;
+  // même hauteur que le bandeau des bons d'achat (app-list-date-bar) : 80 px
+  // l'ancienne bordure blanche de 14 px ajoutait 28 px
+  border-width: 0 !important;
+  min-height: 80px;
+}
+
+// bouton « X » qui vide un select (remplace l'option « Tous », modèle ms-school)
+.clear-select-btn.mat-mdc-icon-button {
+  background-color: var(--about-surface, #fff);
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  width: 26px !important;
+  height: 26px !important;
+  padding: 0 !important;
+  margin-right: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  .mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    line-height: 16px;
+  }
+  .mat-mdc-button-touch-target {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+// carte des totaux à droite des dates (encaissements, dépenses, factures…) :
+// contenu centré verticalement, libellés et montants alignés, même hauteur que la carte des dates
+.entete > .card.date.soms {
+  align-self: stretch;
+  align-items: center;
+  padding: 12px 16px;
+  > .w100 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100%;
+  }
+  .som {
+    width: 100%;
+    > .row { margin: 0; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th, td { text-align: center; padding: 2px 6px; }
+    th { font-size: 13px; font-weight: 600; padding-bottom: 4px; }
+    td strong { font-size: 18px; }
+  }
+}
+
+// colonnes de date centrées (en-tête et cellules) dans tous les tableaux
+mat-header-cell.col-date,
+mat-cell.col-date {
+  justify-content: center !important;
+  text-align: center !important;
+}
+@media (max-width: 600px) {
+  mat-cell.col-date {
+    justify-content: flex-start !important;
+    text-align: left !important;
   }
 }

@@ -165,9 +165,10 @@ body.dark {
 body {
   --about-surface: #ffffff;
   --about-surface-2: #eef2f8;
-  --about-ink: #1c2536;
-  --about-ink-muted: #5b6478;
-  --about-ink-faint: #8992a6;
+  // textes des fiches en noir (pas de gris : plus lisible)
+  --about-ink: #000000;
+  --about-ink-muted: #000000;
+  --about-ink-faint: #000000;
   --about-line: #e4e9f2;
   --about-accent: #4A90E2;
 }
@@ -332,4 +333,12 @@ body .about-dialog > .about-header .about-close {
 }
 body .about-dialog {
   background: var(--about-surface);
+}
+
+// fiches « about » : aucun texte gris en mode clair (classes utilitaires comprises)
+body:not(.dark) .about-dialog {
+  color: #000;
+  .text-muted, .col-grey, .text-secondary, .mobile-label, small {
+    color: #000 !important;
+  }
 }
