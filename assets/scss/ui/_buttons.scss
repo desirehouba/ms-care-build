@@ -38,3 +38,12 @@ form:has(.mat-mdc-form-field-subscript-dynamic-size) .example-button-row {
     margin-right: 6px;
   }
 }
+// désactivé : fond blanc atténué (le gris foncé par défaut était illisible sur le bandeau bleu)
+// (en-tête coloré seulement ; texte noir atténué, quel que soit le thème)
+body:not(.classic-table-header) .materialTableHeader .tbl-add-btn.mat-mdc-raised-button:disabled,
+body:not(.classic-table-header) .materialTableHeader .tbl-add-btn.mat-mdc-raised-button.mat-mdc-button-disabled {
+  background-color: #fff !important;
+  color: #000 !important;
+  opacity: .55;
+  .mat-icon { color: inherit !important; }
+}

@@ -1,7 +1,7 @@
 {
   "MENUITEMS": {
     "KEYS": {
-      "TEXT": "Clés d'établissement"
+      "TEXT": "Clés de clinique"
     },
     "INSURANCE-USERS": {
       "TEXT": "Assurance des patients"
@@ -89,6 +89,9 @@
     },
     "BOOKINGS": {
       "TEXT": "Réservations"
+    },
+    "STOCK-ITEMS-HUB": {
+      "TEXT": "Articles & matériels"
     },
     "ARTICLES": {
       "TEXT": "Articles"
@@ -196,7 +199,7 @@
       "TEXT": "Fondateurs"
     },
     "ESTABLISHMENTS": {
-      "TEXT": "Établissement"
+      "TEXT": "Cliniques"
     },
     "SCHOOLS": {
       "TEXT": "Écoles"
@@ -226,7 +229,7 @@
       "TEXT": "Paiement des Frais"
     },
     "OMS": {
-      "TEXT": "Orange Money"
+      "TEXT": "ORANGE MONEY"
     },
     "MOMO": {
       "TEXT": "Mobile Money"
@@ -309,6 +312,8 @@
     }
   },
   "app": {
+    "expense_type_fixed": "Fixe",
+    "expense_type_variable": "Variable",
     "height_range": "Taille en cm (20 à 250)",
     "weight_range": "Poids en kg (0,3 à 400)",
     "form_error": "Formulaire incomplet ou invalide : vérifiez les lignes saisies.",
@@ -355,20 +360,20 @@
     "keys": {
       "route_hint": "Sous-domaine, ex. « bonair » ou « https://bonair.ms-hotel.net »",
       "route_invalid": "Lettres, chiffres et tirets uniquement pour le sous-domaine",
-      "title": "Clés d'établissement",
-      "subtitle": "La clé saisie avant la connexion donne l'adresse du serveur de l'établissement.",
-      "establishment": "Établissement",
+      "title": "Clés de clinique",
+      "subtitle": "La clé saisie avant la connexion donne l'adresse du serveur de la clinique.",
+      "establishment": "Clinique",
       "key": "Clé",
       "route": "Adresse (sous-domaine)",
       "logo": "Logo",
       "copy": "Copier la clé",
       "empty": "Aucune clé",
-      "add_title": "Nouvelle clé d'établissement",
-      "edit_title": "Modifier la clé d'établissement",
+      "add_title": "Nouvelle clé de clinique",
+      "edit_title": "Modifier la clé de clinique",
       "generated_hint": "La clé est générée par le serveur à l'enregistrement.",
       "regenerate": "Générer une nouvelle clé",
-      "regenerate_warning": "L'ancienne clé ne fonctionnera plus : communiquez la nouvelle à l'établissement.",
-      "delete_warning": "L'établissement ne pourra plus se connecter avec cette clé."
+      "regenerate_warning": "L'ancienne clé ne fonctionnera plus : communiquez la nouvelle à la clinique.",
+      "delete_warning": "La clinique ne pourra plus se connecter avec cette clé."
     },
     "fstats": {
       "indicators": "Indicateurs",
@@ -573,7 +578,7 @@
     "add_privielges": "Ajouter un privilège",
     "add_explanationRequest": "Créer une demande d'explication",
     "section": "Section",
-    "school": "Établissement",
+    "school": "Clinique",
     "serology": "Sérologie",
     "filter_by_patient": "Filtrer par patient",
     "filter_by_doctor": "Filtrer par médecin",
@@ -674,6 +679,7 @@
       "err_age": "L'âge minimum dépasse l'âge maximum pour {{name}}",
       "err_low_gt_high": "La valeur basse dépasse la valeur haute pour {{name}}",
       "result": "Résultat",
+      "reference": "Référence",
       "reference_range": "Valeurs de référence"
     },
     "hematology": "Hématologie",
@@ -1456,7 +1462,7 @@
     "send": "Envoyer",
     "change_department": "Changer de département",
     "username_is_required": "Nom d'utilisateur obligatoire",
-    "Inf_about_your_estab": "Information sur votre établissement",
+    "Inf_about_your_estab": "Information sur votre clinique",
     "email": "Email",
     "father": "Père",
     "mother": "Mère",
@@ -1748,8 +1754,8 @@
     "permission": "Permission",
     "add_privielge": "Créer un Privilège",
     "privileges": "Privileges",
-    "add_care": "Créer un Établissement",
-    "cares": "Etablissements",
+    "add_care": "Créer une clinique",
+    "cares": "Cliniques",
     "add_role": "Créer un Rôle",
     "care": "Clinique",
     "payement_pension": "Paiement de la Pension chez",

@@ -23,7 +23,7 @@
   padding: 10px;
 }
 .tab-header {
-  color: #555;
+  color: var(--about-ink, #000);
   padding: 15px;
   position: relative;
 }

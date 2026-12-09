@@ -6,7 +6,7 @@
 %extend_check {
   font-size: 13px;
   line-height: 1.42857;
-  color: #414244;
+  color: #000;
   font-weight: 400;
 }
 
@@ -42,7 +42,7 @@
     float: right;
     font-size: 12px;
     margin-top: 5px;
-    color: #999;
+    color: #000;
   }
 
   label.error {
@@ -92,7 +92,7 @@
 
     .material-icons {
       font-size: 18px;
-      color: #555;
+      color: #000;
     }
   }
 
@@ -188,7 +188,7 @@
     float: right;
     font-size: 12px;
     margin-top: 5px;
-    color: #999;
+    color: #000;
   }
 
   label.error {
@@ -218,7 +218,7 @@
 
     .form-label {
       font-weight: normal;
-      color: #aaa;
+      color: #000;
       position: absolute;
       top: 10px;
       left: 0;
@@ -328,7 +328,7 @@ fieldset[disabled] .form-control {
 
 .bootstrap-select {
   .btn {
-    color: #333;
+    color: #000;
   }
 }
 

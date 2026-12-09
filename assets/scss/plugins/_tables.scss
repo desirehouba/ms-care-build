@@ -69,7 +69,7 @@
         height: 50px;
         vertical-align: middle;
         background-color: #f5f5f5;
-        color: #666;
+        color: var(--about-ink, #000);
         font-weight: 500;
         border: none;
       }
@@ -220,6 +220,15 @@
     width: 20px !important;
   }
 }
+.tbl-fav-print {
+  // impression : vert, pour la distinguer de Modifier (bleu)
+  color: #16a34a;
+  display: inline !important;
+  .feather {
+    height: 20px !important;
+    width: 20px !important;
+  }
+}
 .tbl-fav-delete {
   color: #ff5200;
   display: inline !important;
@@ -279,7 +288,7 @@
 
   .badge {
     background: rgba(255, 255, 255, 0.8);
-    color: #6b6f82;
+    color: var(--about-ink, #000);
     margin-bottom: 6px;
   }
 }
@@ -350,7 +359,7 @@ tr.group:hover {
 
 .tableBody {
   font-size: 14px;
-  color: #555;
+  color: var(--about-ink, #000);
   padding: 0px 15px 0px 15px;
 }
 
@@ -457,12 +466,12 @@ tr.group:hover {
       position: absolute;
       top: 10px;
       padding-left: 10px;
-      color: rgba(0, 0, 0, 0.54);
+      color: var(--about-ink, #000);
     }
 
     input.search-field {
       font-weight: 500;
-      color: rgba(0, 0, 0, 0.54);
+      color: var(--about-ink, #000);
       border-radius: 25px;
       border: 0;
       height: 45px;
@@ -491,7 +500,7 @@ tr.group:hover {
     margin: 0;
     font-size: 16px;
     font-weight: normal;
-    color: #5b626b;
+    color: var(--about-ink, #000);
   }
 }
 
@@ -654,12 +663,12 @@ body:not(.classic-table-header) .materialTableHeader .mat-mdc-text-field-wrapper
       position: absolute;
       top: 10px;
       padding-left: 10px;
-      color: rgba(0, 0, 0, 0.54);
+      color: var(--about-ink, #000);
     }
 
     input.search-field {
       font-weight: 500;
-      color: rgba(0, 0, 0, 0.54);
+      color: var(--about-ink, #000);
       border-radius: 5px;
       border: 0;
       height: 45px;
@@ -702,7 +711,7 @@ body:not(.classic-table-header) .materialTableHeader .mat-mdc-text-field-wrapper
       margin: 0;
       font-size: 16px;
       font-weight: normal;
-      color: #5b626b;
+      color: var(--about-ink, #000);
     }
   }
 
@@ -710,7 +719,7 @@ body:not(.classic-table-header) .materialTableHeader .mat-mdc-text-field-wrapper
     margin: 0;
     font-size: 16px;
     font-weight: normal;
-    color: #5b626b;
+    color: var(--about-ink, #000);
   }
 }
 
@@ -724,7 +733,7 @@ body:not(.classic-table-header) .materialTableHeader .mat-mdc-text-field-wrapper
 }
 .table-tab a {
   background-color: #e2e2e2 !important;
-  color: #868788 !important;
+  color: var(--about-ink, #000) !important;
   border-radius: 30px;
   &.active {
     background-color: #7274e2 !important;
@@ -1174,18 +1183,24 @@ mat-cell.col-line-actions {
     margin-top: 0;
   }
 
+  // même hauteur que les selects d'en-tête de ms-school (56px)
   .mat-mdc-text-field-wrapper .mat-mdc-form-field-infix {
-    min-height: 48px;
-    padding-top: 12px;
-    padding-bottom: 12px;
+    min-height: 56px;
+    padding-top: 16px;
+    padding-bottom: 16px;
   }
 
   .mat-mdc-text-field-wrapper .mat-mdc-floating-label {
-    top: 24px;
+    top: 28px;
+  }
+
+  // champ plus long (ex. Patient des factures)
+  mat-form-field.hdr-wide {
+    width: 280px !important;
   }
 
   .mdc-text-field--outlined .mdc-notched-outline--upgraded .mdc-floating-label--float-above {
-    --mat-mdc-form-field-label-transform: translateY(-31px) scale(.75);
+    --mat-mdc-form-field-label-transform: translateY(-37px) scale(.75);
     transform: var(--mat-mdc-form-field-label-transform);
     // libellé à cheval sur le bord du champ : fond blanc pour rester lisible sur l'en-tête coloré
     background: #fff;

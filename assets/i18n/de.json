@@ -1,7 +1,7 @@
 {
   "MENUITEMS": {
     "KEYS": {
-      "TEXT": "Claves de establecimiento"
+      "TEXT": "Claves de clínica"
     },
     "INSURANCE-USERS": {
       "TEXT": "Seguro de los pacientes"
@@ -104,6 +104,9 @@
     },
     "BETS": {
       "TEXT": "Camas"
+    },
+    "STOCK-ITEMS-HUB": {
+      "TEXT": "Artículos y materiales"
     },
     "ARTICLES": {
       "TEXT": "Artículos"
@@ -285,7 +288,7 @@
       "TEXT": "Fundadores"
     },
     "ESTABLISHMENTS": {
-      "TEXT": "Establecimiento"
+      "TEXT": "Clínicas"
     },
     "SCHOOLS": {
       "TEXT": "Escuelas"
@@ -318,7 +321,7 @@
       "TEXT": "Pago de tasas"
     },
     "OMS": {
-      "TEXT": "Dinero naranja"
+      "TEXT": "Orange Money"
     },
     "MOMO": {
       "TEXT": "Dinero móvil"
@@ -420,6 +423,8 @@
     }
   },
   "app": {
+    "expense_type_fixed": "Fija",
+    "expense_type_variable": "Variable",
     "height_range": "Talla en cm (20 a 250)",
     "weight_range": "Peso en kg (0,3 a 400)",
     "form_error": "Formulario incompleto o no válido: revise las líneas introducidas.",
@@ -466,20 +471,20 @@
     "keys": {
       "route_hint": "Subdominio, p. ej. «bonair» o «https://bonair.ms-hotel.net»",
       "route_invalid": "Solo letras, cifras y guiones para el subdominio",
-      "title": "Claves de establecimiento",
-      "subtitle": "La clave introducida antes de iniciar sesión da la dirección del servidor del establecimiento.",
-      "establishment": "Establecimiento",
+      "title": "Claves de clínica",
+      "subtitle": "La clave introducida antes de iniciar sesión da la dirección del servidor de la clínica.",
+      "establishment": "Clínica",
       "key": "Clave",
       "route": "Dirección (subdominio)",
       "logo": "Logotipo",
       "copy": "Copiar la clave",
       "empty": "Ninguna clave",
-      "add_title": "Nueva clave de establecimiento",
-      "edit_title": "Modificar la clave de establecimiento",
+      "add_title": "Nueva clave de clínica",
+      "edit_title": "Modificar la clave de clínica",
       "generated_hint": "La clave la genera el servidor al guardar.",
       "regenerate": "Generar una nueva clave",
-      "regenerate_warning": "La clave anterior dejará de funcionar: comunique la nueva al establecimiento.",
-      "delete_warning": "El establecimiento ya no podrá conectarse con esta clave."
+      "regenerate_warning": "La clave anterior dejará de funcionar: comunique la nueva a la clínica.",
+      "delete_warning": "La clínica ya no podrá conectarse con esta clave."
     },
     "fstats": {
       "indicators": "Indicadores",
@@ -973,6 +978,7 @@
       "err_age": "La edad mínima supera la máxima para {{name}}",
       "err_low_gt_high": "El valor bajo supera el alto para {{name}}",
       "result": "Resultado",
+      "reference": "Referencia",
       "reference_range": "Valores de referencia"
     },
     "labRequests": "Solicitudes de examen",
@@ -1545,7 +1551,7 @@
     "add_transfert": "Realizar una transferencia",
     "change_department": "Cambio de departamento",
     "username_is_required": "Nombre de usuario obligatorio",
-    "Inf_about_your_estab": "Nom d'utilisateur requis",
+    "Inf_about_your_estab": "Información sobre su clínica",
     "email": "Correo electrónico",
     "father": "Padre",
     "mother": "Madre",
@@ -1802,10 +1808,10 @@
     "add_permission": "Añadir un privilegio",
     "ressource": "Recursos",
     "permissions": "Privilegios",
-    "add_care": "Añadir un establecimiento",
-    "cares": "Establecimientos",
+    "add_care": "Crear una clínica",
+    "cares": "Clínicas",
     "add_role": "Añadir una función",
-    "school": "Escuela",
+    "school": "Clínica",
     "homeworksdones": "Respuestas a los deberes",
     "add_homeworksdones": "Añadir una respuesta",
     "presenceteachers": "Asistencia de profesores",

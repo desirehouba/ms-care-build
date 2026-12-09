@@ -361,7 +361,7 @@ textarea:-ms-input-placeholder {
     font-size: 1.8rem;
     margin-right: 10px;
     line-height: 1;
-    color: #333439;
+    color: var(--about-ink, #000);
   }
 }
 
@@ -370,7 +370,7 @@ textarea:-ms-input-placeholder {
 }
 .pill-style {
   font-size: 17px;
-  color: #a9a6a6;
+  color: var(--about-ink, #000);
   padding-right: 5px;
 }
 .pill-timing {
@@ -441,5 +441,21 @@ textarea:-ms-input-placeholder {
 
   .mat-icon {
     color: #fff;
+  }
+}
+
+// Graphiques (ApexCharts) : axes, légendes et infobulles en noir, pas de gris
+body:not(.dark) {
+  .apexcharts-xaxis-label, .apexcharts-yaxis-label,
+  .apexcharts-xaxis-label tspan, .apexcharts-yaxis-label tspan,
+  .apexcharts-xaxis-title-text, .apexcharts-yaxis-title-text,
+  .apexcharts-title-text, .apexcharts-subtitle-text {
+    fill: #000 !important;
+  }
+  .apexcharts-legend-text,
+  .apexcharts-tooltip.apexcharts-theme-light,
+  .apexcharts-theme-light .apexcharts-tooltip-title,
+  .apexcharts-xaxistooltip, .apexcharts-yaxistooltip {
+    color: #000 !important;
   }
 }

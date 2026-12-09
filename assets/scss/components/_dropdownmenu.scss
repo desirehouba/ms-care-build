@@ -45,7 +45,7 @@
   > li {
     > a {
       padding: 7px 18px;
-      color: #666;
+      color: #000;
       @include transition(all 0.5s);
       font-size: 14px;
       line-height: 25px;
@@ -68,7 +68,7 @@
 .dropdown-content li > a,
 .dropdown-content li > span {
   font-size: 13px;
-  color: #636262;
+  color: #000;
 }
 
 .dropdown-animated {
@@ -118,7 +118,7 @@
 
       &.tasks {
         h4 {
-          color: #333;
+          color: #000;
           font-size: 13px;
           margin: 0 0 8px 0;
 
@@ -213,7 +213,7 @@
         height: 40px;
         line-height: 40px;
         .feather {
-          color: #747474;
+          color: #000;
           height: 12px !important;
           width: 12px !important;
         }

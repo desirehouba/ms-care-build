@@ -10,7 +10,7 @@
   align-items: center;
   margin: 3rem 0 2rem;
   padding: 0px;
-  color: #555;
+  color: #000;
 
   // &:before {
   //   content: "";
@@ -20,7 +20,7 @@
   li {
     display: inline-block;
     a {
-      color: #444;
+      color: #000;
       text-decoration: none;
 
       .fa-home {
@@ -40,13 +40,13 @@
       float: none;
     }
     &.active {
-      color: #444444;
+      color: #000;
     }
   }
 
   > li + li:before {
     // content: "/" !important;
-    // color: #444444;
+    // color: #000;
     // padding-left: 5px;
   }
   .page-title {
@@ -54,7 +54,7 @@
     // padding-right: 10px;
     font-size: 18px;
     font-weight: 500;
-    color: #444444;
+    color: #000;
     margin-bottom: 0px;
     &:after {
       content: '\f105';
@@ -66,7 +66,7 @@
     i {
       padding: 0px 5px;
       &:before {
-        color: #717883;
+        color: #000;
         font-size: 20px;
       }
     }
@@ -134,7 +134,7 @@
   .feather {
     width: 18px;
     height: 18px;
-    color: #2c323f;
+    color: #000;
     position: relative;
     float: left;
   }
