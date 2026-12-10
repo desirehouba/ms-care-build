@@ -1,0 +1,891 @@
+{
+  "categories": [
+    {
+      "id": "accueil",
+      "title": "Accueil et patients"
+    },
+    {
+      "id": "consult",
+      "title": "Consultations et ordonnances"
+    },
+    {
+      "id": "hospi",
+      "title": "Hospitalisation et soins"
+    },
+    {
+      "id": "labo",
+      "title": "Laboratoire"
+    },
+    {
+      "id": "pharma",
+      "title": "Pharmacie"
+    },
+    {
+      "id": "compta",
+      "title": "Facturation et comptabilité"
+    },
+    {
+      "id": "om",
+      "title": "Orange Money et MoMo"
+    },
+    {
+      "id": "stock",
+      "title": "Stock et fournisseurs"
+    },
+    {
+      "id": "orga",
+      "title": "Personnel et organisation"
+    },
+    {
+      "id": "pilotage",
+      "title": "Tableau de bord et rapports"
+    }
+  ],
+  "items": [
+    {
+      "id": "ajouter-patient",
+      "category": "accueil",
+      "question": "Comment enregistrer un nouveau patient ?",
+      "keywords": [
+        "patient",
+        "nouveau",
+        "enregistrer",
+        "ajouter",
+        "creer",
+        "inscrire"
+      ],
+      "steps": [
+        "Ouvrez le menu Prise en charge > Patients.",
+        "Cliquez sur Ajouter.",
+        "Renseignez au moins les champs marqués d'une étoile rouge (nom, sexe, téléphone…).",
+        "Si le patient est assuré, indiquez l'assureur et son taux de prise en charge.",
+        "Cliquez sur Enregistrer : le dossier du patient est créé."
+      ],
+      "link": {
+        "staff": "/founder/organisations/all-customers"
+      }
+    },
+    {
+      "id": "dossier-patient",
+      "category": "accueil",
+      "question": "Où voir le dossier complet d'un patient ?",
+      "keywords": [
+        "dossier",
+        "historique",
+        "patient",
+        "antecedents",
+        "carnet"
+      ],
+      "steps": [
+        "Ouvrez Prise en charge > Dossiers des patients.",
+        "Recherchez le patient par son nom ou son numéro.",
+        "Cliquez sur l'icône œil : consultations, ordonnances, examens, hospitalisations et factures sont regroupés."
+      ],
+      "link": {
+        "staff": "/founder/hosting/all-medicalBooks"
+      }
+    },
+    {
+      "id": "file-attente",
+      "category": "accueil",
+      "question": "Comment enregistrer l'arrivée d'un patient dans la file d'attente ?",
+      "keywords": [
+        "file",
+        "attente",
+        "arrivee",
+        "ticket",
+        "accueil"
+      ],
+      "steps": [
+        "Ouvrez Prise en charge > File d'attente.",
+        "Cliquez sur Enregistrer une arrivée.",
+        "Choisissez le patient et le service, puis validez : un ticket est attribué.",
+        "Le médecin appelle ensuite le patient depuis la même file."
+      ],
+      "link": {
+        "staff": "/founder/hosting/queue"
+      }
+    },
+    {
+      "id": "rendez-vous",
+      "category": "accueil",
+      "question": "Comment prendre un rendez-vous ?",
+      "keywords": [
+        "rendez",
+        "vous",
+        "rdv",
+        "planifier",
+        "agenda",
+        "programmer"
+      ],
+      "steps": [
+        "Ouvrez Prise en charge > Rendez-vous.",
+        "Cliquez sur Ajouter.",
+        "Choisissez le patient, le médecin, la date et l'heure.",
+        "Cliquez sur Enregistrer. Le planning des rendez-vous affiche la journée."
+      ],
+      "link": {
+        "staff": "/founder/hosting/all-appointments"
+      }
+    },
+    {
+      "id": "consultation",
+      "category": "consult",
+      "question": "Comment faire une consultation ?",
+      "keywords": [
+        "consultation",
+        "consulter",
+        "examen",
+        "clinique",
+        "diagnostic",
+        "medecin"
+      ],
+      "steps": [
+        "Ouvrez Prise en charge > Consultations.",
+        "Cliquez sur Ajouter une consultation.",
+        "Suivez les étapes : en-tête, motif, constantes vitales, examen clinique, diagnostic, traitement.",
+        "À l'étape Traitement, ajoutez les médicaments, les examens de laboratoire et les soins.",
+        "Choisissez la décision de sortie puis cliquez sur Enregistrer la consultation."
+      ],
+      "link": {
+        "staff": "/founder/hosting/all-medicalPages/add-medicalPage"
+      }
+    },
+    {
+      "id": "code-cim10",
+      "category": "consult",
+      "question": "Le code CIM-10 est refusé, que faire ?",
+      "keywords": [
+        "cim",
+        "cim10",
+        "code",
+        "icd",
+        "diagnostic",
+        "trop",
+        "long"
+      ],
+      "steps": [
+        "Le champ Code CIM-10 attend un code court, par exemple J03.0 ou M54.5 (10 caractères au plus).",
+        "Écrivez le diagnostic en toutes lettres dans le champ Diagnostic, pas dans le code.",
+        "Le code est facultatif : laissez-le vide si vous ne le connaissez pas."
+      ],
+      "link": {
+        "staff": "/founder/hosting/all-medicalPages"
+      }
+    },
+    {
+      "id": "ordonnance",
+      "category": "consult",
+      "question": "Comment faire une ordonnance ?",
+      "keywords": [
+        "ordonnance",
+        "prescription",
+        "prescrire",
+        "medicament",
+        "traitement"
+      ],
+      "steps": [
+        "Le plus simple : ajoutez les médicaments à l'étape Traitement de la consultation.",
+        "Pour une ordonnance seule : ouvrez Prise en charge > Ordonnances et cliquez sur Ajouter.",
+        "Choisissez le patient, puis pour chaque médicament la dose, la fréquence et la durée.",
+        "Cliquez sur Enregistrer ; l'ordonnance peut être imprimée."
+      ],
+      "link": {
+        "staff": "/founder/hosting/all-prescriptions"
+      }
+    },
+    {
+      "id": "dialyse",
+      "category": "consult",
+      "question": "Comment suivre une séance de dialyse ?",
+      "keywords": [
+        "dialyse",
+        "seance",
+        "rein",
+        "hemodialyse"
+      ],
+      "steps": [
+        "Ouvrez l'écran des séances de dialyse avec le bouton ci-dessous.",
+        "Cliquez sur Ajouter.",
+        "Renseignez le patient, la date, la durée et les constantes avant et après la séance.",
+        "Cliquez sur Enregistrer."
+      ],
+      "link": {
+        "staff": "/founder/hosting/all-dialysisSessions"
+      }
+    },
+    {
+      "id": "admission",
+      "category": "hospi",
+      "question": "Comment hospitaliser un patient ?",
+      "keywords": [
+        "hospitaliser",
+        "admission",
+        "admettre",
+        "lit",
+        "chambre",
+        "hospitalisation"
+      ],
+      "steps": [
+        "Ouvrez Hospitalisations > Admissions.",
+        "Cliquez sur Ajouter.",
+        "Choisissez le patient, puis une chambre et un lit libres.",
+        "Indiquez le motif et le médecin responsable, puis enregistrez."
+      ],
+      "link": {
+        "staff": "/founder/hospitalization/all-admissions"
+      }
+    },
+    {
+      "id": "chambres-lits",
+      "category": "hospi",
+      "question": "Comment créer les chambres et les lits ?",
+      "keywords": [
+        "chambre",
+        "lit",
+        "lits",
+        "chambres",
+        "creer",
+        "configurer"
+      ],
+      "steps": [
+        "Ouvrez Hospitalisations > Chambres et lits.",
+        "Dans l'onglet Chambres, ajoutez chaque chambre (type, catégorie, prix).",
+        "Dans l'onglet Lits, ajoutez les lits de chaque chambre.",
+        "Les lits libres apparaissent ensuite lors des admissions."
+      ],
+      "link": {
+        "staff": "/founder/hospitalization/rooms-hub"
+      }
+    },
+    {
+      "id": "planning-soins",
+      "category": "hospi",
+      "question": "Comment planifier les soins d'un patient hospitalisé ?",
+      "keywords": [
+        "planning",
+        "planifier",
+        "soins",
+        "programme",
+        "infirmier",
+        "hospitalise"
+      ],
+      "steps": [
+        "Ouvrez Hospitalisations > Planning de soins.",
+        "Cliquez sur Ajouter.",
+        "Choisissez l'admission, le soin, les horaires et la durée.",
+        "Les soins à faire apparaissent dans le planning ; l'infirmier les valide dans Soins effectués."
+      ],
+      "link": {
+        "staff": "/founder/hospitalization/all-careSchedules"
+      }
+    },
+    {
+      "id": "constantes",
+      "category": "hospi",
+      "question": "Où saisir les constantes (tension, température…) ?",
+      "keywords": [
+        "constantes",
+        "tension",
+        "temperature",
+        "pouls",
+        "bilan",
+        "signes",
+        "vitaux"
+      ],
+      "steps": [
+        "Ouvrez Soins infirmiers > onglet Constantes patient.",
+        "Cliquez sur Ajouter.",
+        "Choisissez le patient et saisissez les constantes mesurées.",
+        "Cliquez sur Enregistrer : elles apparaissent dans le dossier du patient."
+      ],
+      "link": {
+        "staff": "/founder/nursing/nursing-hub/check-ups"
+      }
+    },
+    {
+      "id": "acte-infirmier",
+      "category": "hospi",
+      "question": "Comment enregistrer un acte infirmier (pansement, injection…) ?",
+      "keywords": [
+        "acte",
+        "infirmier",
+        "pansement",
+        "injection",
+        "perfusion",
+        "soin"
+      ],
+      "steps": [
+        "Ouvrez Soins infirmiers > onglet Liste des soins.",
+        "Cliquez sur Ajouter.",
+        "Choisissez le patient et le soin dans le catalogue, puis enregistrez.",
+        "Le soin est ajouté à la facture du patient."
+      ],
+      "link": {
+        "staff": "/founder/nursing/nursing-hub/nursing-acts"
+      }
+    },
+    {
+      "id": "demande-labo",
+      "category": "labo",
+      "question": "Comment demander un examen de laboratoire ?",
+      "keywords": [
+        "laboratoire",
+        "examen",
+        "analyse",
+        "demande",
+        "bilan",
+        "prelevement"
+      ],
+      "steps": [
+        "Pendant la consultation, ajoutez les examens à l'étape Traitement.",
+        "Ou ouvrez Laboratoire > onglet Liste des examens et cliquez sur Ajouter.",
+        "Choisissez le patient et les examens (ou un pack d'examens).",
+        "Cliquez sur Enregistrer : la demande arrive au laboratoire."
+      ],
+      "link": {
+        "staff": "/founder/laboratory/laboratory-hub/lab-requests"
+      }
+    },
+    {
+      "id": "resultat-labo",
+      "category": "labo",
+      "question": "Comment saisir les résultats d'un examen ?",
+      "keywords": [
+        "resultat",
+        "resultats",
+        "saisir",
+        "laboratoire",
+        "examen",
+        "valider"
+      ],
+      "steps": [
+        "Ouvrez Laboratoire > onglet Résultats des examens.",
+        "Choisissez la demande d'examen du patient.",
+        "Saisissez les valeurs de chaque paramètre.",
+        "Enregistrez : les résultats sont visibles dans le dossier du patient."
+      ],
+      "link": {
+        "staff": "/founder/laboratory/laboratory-hub/lab-results"
+      }
+    },
+    {
+      "id": "catalogue-labo",
+      "category": "labo",
+      "question": "Comment ajouter un examen au catalogue du laboratoire ?",
+      "keywords": [
+        "catalogue",
+        "examen",
+        "prix",
+        "pack",
+        "laboratoire",
+        "tarif"
+      ],
+      "steps": [
+        "Ouvrez Laboratoire > onglet Catalogue examens.",
+        "Cliquez sur Ajouter et indiquez le nom, le prix et les paramètres.",
+        "Pour regrouper plusieurs examens, utilisez l'onglet Packs d'examens."
+      ],
+      "link": {
+        "staff": "/founder/laboratory/laboratory-hub/lab-exam-catalogs"
+      }
+    },
+    {
+      "id": "ajouter-medicament",
+      "category": "pharma",
+      "question": "Comment ajouter un médicament ?",
+      "keywords": [
+        "medicament",
+        "ajouter",
+        "pharmacologie",
+        "produit",
+        "molecule"
+      ],
+      "steps": [
+        "Ouvrez Pharmacie > Pharmacologie.",
+        "Cliquez sur Ajouter.",
+        "Renseignez le nom, le dosage, la forme, le prix et le seuil d'alerte.",
+        "Cliquez sur Enregistrer, puis ajoutez un lot pour mettre du stock."
+      ],
+      "link": {
+        "staff": "/founder/hosting/all-medications"
+      }
+    },
+    {
+      "id": "lot-medicament",
+      "category": "pharma",
+      "question": "Comment entrer du stock de médicaments (lot) ?",
+      "keywords": [
+        "lot",
+        "stock",
+        "entree",
+        "reception",
+        "peremption",
+        "medicament"
+      ],
+      "steps": [
+        "Ouvrez Pharmacie > Lots.",
+        "Cliquez sur Ajouter.",
+        "Choisissez le médicament, le numéro de lot, la quantité et la date de péremption.",
+        "Cliquez sur Enregistrer : le stock du médicament augmente."
+      ],
+      "link": {
+        "staff": "/founder/pharmacy/all-batches"
+      }
+    },
+    {
+      "id": "remise-patient",
+      "category": "pharma",
+      "question": "Comment remettre des médicaments à un patient ?",
+      "keywords": [
+        "remise",
+        "dispenser",
+        "delivrer",
+        "donner",
+        "patient",
+        "pharmacie"
+      ],
+      "steps": [
+        "Ouvrez Pharmacie > Remise au patient.",
+        "Choisissez le patient et son ordonnance.",
+        "Vérifiez les quantités puis validez : le stock est déduit automatiquement (lots les plus proches de la péremption d'abord)."
+      ],
+      "link": {
+        "staff": "/founder/pharmacy/dispense"
+      }
+    },
+    {
+      "id": "rupture",
+      "category": "pharma",
+      "question": "Comment savoir quels médicaments commander ?",
+      "keywords": [
+        "commander",
+        "rupture",
+        "manque",
+        "seuil",
+        "alerte",
+        "reapprovisionner"
+      ],
+      "steps": [
+        "Ouvrez Pharmacie > Liste à commander.",
+        "Les médicaments sous le seuil d'alerte sont listés avec la quantité conseillée.",
+        "Créez ensuite un bon d'achat depuis Pharmacie > Bons d'achat."
+      ],
+      "link": {
+        "staff": "/founder/pharmacy/reorder-list"
+      }
+    },
+    {
+      "id": "inventaire-pharma",
+      "category": "pharma",
+      "question": "Comment faire l'inventaire de la pharmacie ?",
+      "keywords": [
+        "inventaire",
+        "compter",
+        "ecart",
+        "pharmacie",
+        "stock"
+      ],
+      "steps": [
+        "Ouvrez Pharmacie > Inventaire.",
+        "Saisissez la quantité réellement comptée pour chaque lot.",
+        "Validez : les écarts sont enregistrés dans les mouvements de stock."
+      ],
+      "link": {
+        "staff": "/founder/pharmacy/inventory"
+      }
+    },
+    {
+      "id": "facture",
+      "category": "compta",
+      "question": "Comment faire une facture ?",
+      "keywords": [
+        "facture",
+        "facturer",
+        "note",
+        "montant",
+        "payer"
+      ],
+      "steps": [
+        "Les actes (consultation, examens, médicaments, soins) sont ajoutés automatiquement à la facture du patient.",
+        "Pour une facture manuelle : ouvrez Comptabilité > Factures et cliquez sur Ajouter.",
+        "Choisissez le patient et les éléments à facturer, puis enregistrez."
+      ],
+      "link": {
+        "staff": "/founder/accountings/all-invoices"
+      }
+    },
+    {
+      "id": "encaisser",
+      "category": "compta",
+      "question": "Comment encaisser le paiement d'une facture ?",
+      "keywords": [
+        "encaisser",
+        "paiement",
+        "payer",
+        "caisse",
+        "regler",
+        "encaissement"
+      ],
+      "steps": [
+        "Ouvrez Comptabilité > Factures.",
+        "Cliquez sur l'icône œil de la facture du patient pour ouvrir son détail.",
+        "En bas de la fenêtre, cliquez sur le bouton Encaisser, puis choisissez le moyen de paiement (espèces, Mobile Money, banque, assurance) et le montant.",
+        "Validez : un reçu est généré et la facture passe à Payée (ou Partielle)."
+      ],
+      "link": {
+        "staff": "/founder/accountings/all-invoices"
+      }
+    },
+    {
+      "id": "assurance",
+      "category": "compta",
+      "question": "Comment gérer la part prise en charge par l'assurance ?",
+      "keywords": [
+        "assurance",
+        "assure",
+        "assureur",
+        "prise",
+        "charge",
+        "taux",
+        "releve"
+      ],
+      "steps": [
+        "Indiquez l'assureur et le taux de prise en charge dans la fiche du patient.",
+        "Sur ses factures, la part assurance et la part patient sont calculées automatiquement.",
+        "Ouvrez Comptabilité > Assurances > onglet Bordereaux assureurs pour préparer le bordereau à envoyer à l'assureur."
+      ],
+      "link": {
+        "staff": "/founder/accountings/insurance/statements"
+      }
+    },
+    {
+      "id": "cloture-caisse",
+      "category": "compta",
+      "question": "Comment faire la clôture de caisse ?",
+      "keywords": [
+        "cloture",
+        "caisse",
+        "fermer",
+        "journee",
+        "fin"
+      ],
+      "steps": [
+        "Ouvrez Comptabilité > Clôtures de caisse.",
+        "Cliquez sur Ajouter : les encaissements de la période sont totalisés par moyen de paiement.",
+        "Saisissez le montant réellement compté et validez."
+      ],
+      "link": {
+        "staff": "/founder/accountings/cash-closures"
+      }
+    },
+    {
+      "id": "depense",
+      "category": "compta",
+      "question": "Comment enregistrer une dépense ?",
+      "keywords": [
+        "depense",
+        "sortie",
+        "argent",
+        "payer",
+        "fournisseur",
+        "charge"
+      ],
+      "steps": [
+        "Ouvrez Comptabilité > Dépenses.",
+        "Dans l'onglet Dépenses, cliquez sur Ajouter.",
+        "Choisissez le type de dépense, le bénéficiaire, le montant et le moyen de paiement.",
+        "Enregistrez. Le rapport des dépenses se met à jour."
+      ],
+      "link": {
+        "staff": "/founder/accountings/expenses"
+      }
+    },
+    {
+      "id": "rapport-encaissements",
+      "category": "compta",
+      "question": "Où voir le rapport des encaissements ?",
+      "keywords": [
+        "rapport",
+        "encaissements",
+        "recettes",
+        "chiffre",
+        "export",
+        "pdf",
+        "excel"
+      ],
+      "steps": [
+        "Ouvrez Comptabilité > Encaissements, onglet Rapport.",
+        "Filtrez par période, type d'acte ou moyen de paiement.",
+        "Exportez en PDF ou Excel avec les boutons en haut à droite."
+      ],
+      "link": {
+        "staff": "/founder/accountings/cashins"
+      }
+    },
+    {
+      "id": "om-transactions",
+      "category": "om",
+      "question": "Où voir les paiements reçus par Orange Money ?",
+      "keywords": [
+        "orange",
+        "money",
+        "om",
+        "paiement",
+        "transaction",
+        "mobile"
+      ],
+      "steps": [
+        "Ouvrez Orange Money > Encaissements.",
+        "La colonne Patient affiche le nom du patient, ou le numéro de facture s'il n'est pas connu.",
+        "Filtrez par statut ou par date ; cliquez sur une ligne en attente pour vérifier son statut."
+      ],
+      "link": {
+        "staff": "/founder/oms/all-transactions"
+      }
+    },
+    {
+      "id": "om-retrait",
+      "category": "om",
+      "question": "Comment retirer l'argent reçu par Orange Money ?",
+      "keywords": [
+        "retrait",
+        "retirer",
+        "orange",
+        "money",
+        "argent",
+        "compte"
+      ],
+      "steps": [
+        "Ouvrez Orange Money > Retraits.",
+        "Cliquez sur Effectuer un retrait.",
+        "Choisissez le mode de retrait et le montant, puis confirmez avec le code reçu."
+      ],
+      "link": {
+        "staff": "/founder/oms/all-retraits"
+      }
+    },
+    {
+      "id": "article-stock",
+      "category": "stock",
+      "question": "Comment ajouter un article ou un matériel au stock ?",
+      "keywords": [
+        "article",
+        "materiel",
+        "consommable",
+        "stock",
+        "ajouter",
+        "gant",
+        "seringue"
+      ],
+      "steps": [
+        "Ouvrez Gestion des stocks > Articles & matériels.",
+        "Onglet Articles : cliquez sur Ajouter et renseignez la référence, l'unité, le prix et le seuil d'alerte.",
+        "Onglet Matériels : ajoutez le matériel en le rattachant à son article (nombre d'unités par boîte)."
+      ],
+      "link": {
+        "staff": "/founder/stocks/items"
+      }
+    },
+    {
+      "id": "sortie-stock",
+      "category": "stock",
+      "question": "Comment sortir du matériel du stock ?",
+      "keywords": [
+        "sortie",
+        "sortir",
+        "consommer",
+        "utiliser",
+        "materiel",
+        "stock"
+      ],
+      "steps": [
+        "Ouvrez Gestion des stocks > Articles & matériels, onglet Matériels.",
+        "Sur la ligne du matériel, cliquez sur le bouton Sortie de stock (cercle moins).",
+        "Indiquez le nombre de boîtes et/ou d'unités et le motif, puis validez."
+      ],
+      "link": {
+        "staff": "/founder/stocks/items/materiels"
+      }
+    },
+    {
+      "id": "inventaire-stock",
+      "category": "stock",
+      "question": "Comment faire l'inventaire d'un article et voir son historique ?",
+      "keywords": [
+        "inventaire",
+        "historique",
+        "mouvement",
+        "article",
+        "ecart",
+        "stock"
+      ],
+      "steps": [
+        "Ouvrez Gestion des stocks > Articles & matériels, onglet Articles.",
+        "Bouton Inventaire (presse-papiers) : saisissez la quantité comptée, l'écart est enregistré.",
+        "Bouton Historique (horloge) : toutes les entrées, sorties et inventaires de l'article."
+      ],
+      "link": {
+        "staff": "/founder/stocks/items/articles"
+      }
+    },
+    {
+      "id": "fournisseur",
+      "category": "stock",
+      "question": "Comment ajouter un fournisseur ?",
+      "keywords": [
+        "fournisseur",
+        "fournisseurs",
+        "grossiste",
+        "ajouter"
+      ],
+      "steps": [
+        "Ouvrez Gestion des stocks > Fournisseurs.",
+        "Cliquez sur Ajouter, renseignez le nom, le téléphone et l'adresse, puis enregistrez."
+      ],
+      "link": {
+        "staff": "/founder/accountings/all-suppliers"
+      }
+    },
+    {
+      "id": "ajouter-personnel",
+      "category": "orga",
+      "question": "Comment ajouter un membre du personnel ?",
+      "keywords": [
+        "personnel",
+        "employe",
+        "medecin",
+        "infirmier",
+        "ajouter",
+        "compte",
+        "utilisateur"
+      ],
+      "steps": [
+        "Ouvrez Organisation > Personnels.",
+        "Cliquez sur Ajouter.",
+        "Renseignez son identité, son poste, son service et son rôle (qui définit ses accès).",
+        "Enregistrez : il peut se connecter avec ses identifiants."
+      ],
+      "link": {
+        "staff": "/founder/organisations/all-staffs"
+      }
+    },
+    {
+      "id": "services",
+      "category": "orga",
+      "question": "Comment créer les services et les postes ?",
+      "keywords": [
+        "service",
+        "services",
+        "poste",
+        "postes",
+        "departement"
+      ],
+      "steps": [
+        "Ouvrez Organisation > Services pour créer les services (médecine générale, pédiatrie…).",
+        "Ouvrez Organisation > Postes pour créer les postes du personnel."
+      ],
+      "link": {
+        "staff": "/founder/hosting/all-departements"
+      }
+    },
+    {
+      "id": "acces",
+      "category": "orga",
+      "question": "Un utilisateur ne voit pas un menu, pourquoi ?",
+      "keywords": [
+        "acces",
+        "droit",
+        "permission",
+        "menu",
+        "voit",
+        "bloque",
+        "role"
+      ],
+      "steps": [
+        "Les menus dépendent du rôle de l'utilisateur et de ses permissions.",
+        "Vérifiez son rôle dans Organisation > Personnels.",
+        "Si besoin, demandez à l'administrateur d'ajouter la permission au rôle."
+      ],
+      "link": {
+        "staff": "/founder/organisations/all-staffs"
+      }
+    },
+    {
+      "id": "rapport-journalier",
+      "category": "orga",
+      "question": "Comment faire le rapport journalier ?",
+      "keywords": [
+        "rapport",
+        "journalier",
+        "journee",
+        "activite",
+        "compte",
+        "rendu"
+      ],
+      "steps": [
+        "Ouvrez Organisation > Rapports journaliers.",
+        "Cliquez sur Ajouter, décrivez l'activité de la journée et enregistrez."
+      ],
+      "link": {
+        "staff": "/founder/organisations/all-dailyReports"
+      }
+    },
+    {
+      "id": "tableau-bord",
+      "category": "pilotage",
+      "question": "Où voir les chiffres de l'établissement ?",
+      "keywords": [
+        "tableau",
+        "bord",
+        "statistiques",
+        "chiffres",
+        "encaisse",
+        "depenses",
+        "solde"
+      ],
+      "steps": [
+        "Ouvrez le Tableau de bord.",
+        "Choisissez la période : les cartes du haut donnent l'encaissé, les dépenses, le solde et la part assurance.",
+        "Les onglets détaillent les finances, l'activité, les recettes par acte, les dépenses, les RH et la comparaison des centres."
+      ],
+      "link": {
+        "staff": "/founder/dashboard/main"
+      }
+    },
+    {
+      "id": "export",
+      "category": "pilotage",
+      "question": "Comment exporter une liste en PDF ou Excel ?",
+      "keywords": [
+        "export",
+        "exporter",
+        "pdf",
+        "excel",
+        "imprimer",
+        "telecharger"
+      ],
+      "steps": [
+        "Ouvrez la liste à exporter.",
+        "Utilisez les boutons PDF ou Excel en haut de la liste : le tableau affiché est exporté avec les filtres en cours."
+      ]
+    },
+    {
+      "id": "changer-centre",
+      "category": "pilotage",
+      "question": "Comment changer de centre de santé ?",
+      "keywords": [
+        "centre",
+        "changer",
+        "service",
+        "clinique",
+        "etablissement",
+        "site"
+      ],
+      "steps": [
+        "Cliquez sur Changer de Service en haut de l'écran.",
+        "Choisissez le centre : toutes les listes et le tableau de bord passent sur ce centre."
+      ]
+    }
+  ]
+}

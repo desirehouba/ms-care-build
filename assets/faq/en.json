@@ -1,0 +1,885 @@
+{
+  "categories": [
+    {
+      "id": "accueil",
+      "title": "Reception and patients"
+    },
+    {
+      "id": "consult",
+      "title": "Consultations and prescriptions"
+    },
+    {
+      "id": "hospi",
+      "title": "Hospitalization and care"
+    },
+    {
+      "id": "labo",
+      "title": "Laboratory"
+    },
+    {
+      "id": "pharma",
+      "title": "Pharmacy"
+    },
+    {
+      "id": "compta",
+      "title": "Billing and accounting"
+    },
+    {
+      "id": "om",
+      "title": "Orange Money and MoMo"
+    },
+    {
+      "id": "stock",
+      "title": "Stock and suppliers"
+    },
+    {
+      "id": "orga",
+      "title": "Staff and organisation"
+    },
+    {
+      "id": "pilotage",
+      "title": "Dashboard and reports"
+    }
+  ],
+  "items": [
+    {
+      "id": "ajouter-patient",
+      "category": "accueil",
+      "question": "How do I register a new patient?",
+      "keywords": [
+        "patient",
+        "new",
+        "register",
+        "add",
+        "create"
+      ],
+      "steps": [
+        "Open Patient care > Patients.",
+        "Click Add.",
+        "Fill in at least the fields marked with a red star (name, gender, phone…).",
+        "If the patient is insured, enter the insurer and the coverage rate.",
+        "Click Save: the patient's record is created."
+      ],
+      "link": {
+        "staff": "/founder/organisations/all-customers"
+      }
+    },
+    {
+      "id": "dossier-patient",
+      "category": "accueil",
+      "question": "Where can I see a patient's full record?",
+      "keywords": [
+        "record",
+        "file",
+        "history",
+        "patient",
+        "medical"
+      ],
+      "steps": [
+        "Open Patient care > Patient records.",
+        "Search for the patient by name or number.",
+        "Click the eye icon: consultations, prescriptions, tests, hospital stays and invoices are grouped together."
+      ],
+      "link": {
+        "staff": "/founder/hosting/all-medicalBooks"
+      }
+    },
+    {
+      "id": "file-attente",
+      "category": "accueil",
+      "question": "How do I record a patient's arrival in the queue?",
+      "keywords": [
+        "queue",
+        "waiting",
+        "arrival",
+        "ticket",
+        "reception"
+      ],
+      "steps": [
+        "Open Patient care > Queue.",
+        "Click Record an arrival.",
+        "Choose the patient and the department, then confirm: a ticket is assigned.",
+        "The doctor then calls the patient from the same queue."
+      ],
+      "link": {
+        "staff": "/founder/hosting/queue"
+      }
+    },
+    {
+      "id": "rendez-vous",
+      "category": "accueil",
+      "question": "How do I book an appointment?",
+      "keywords": [
+        "appointment",
+        "book",
+        "schedule",
+        "agenda",
+        "planning"
+      ],
+      "steps": [
+        "Open Patient care > Appointments.",
+        "Click Add.",
+        "Choose the patient, the doctor, the date and the time.",
+        "Click Save. The appointment planning shows the day."
+      ],
+      "link": {
+        "staff": "/founder/hosting/all-appointments"
+      }
+    },
+    {
+      "id": "consultation",
+      "category": "consult",
+      "question": "How do I record a consultation?",
+      "keywords": [
+        "consultation",
+        "consult",
+        "examination",
+        "diagnosis",
+        "doctor"
+      ],
+      "steps": [
+        "Open Patient care > Consultations.",
+        "Click Add a consultation.",
+        "Follow the steps: header, reason, vital signs, clinical examination, diagnosis, treatment.",
+        "At the Treatment step, add medicines, laboratory tests and care.",
+        "Choose the discharge decision, then click Save the consultation."
+      ],
+      "link": {
+        "staff": "/founder/hosting/all-medicalPages/add-medicalPage"
+      }
+    },
+    {
+      "id": "code-cim10",
+      "category": "consult",
+      "question": "The ICD-10 code is rejected, what should I do?",
+      "keywords": [
+        "icd",
+        "icd10",
+        "code",
+        "diagnosis",
+        "too",
+        "long"
+      ],
+      "steps": [
+        "The ICD-10 code field expects a short code, for example J03.0 or M54.5 (10 characters at most).",
+        "Write the diagnosis in full in the Diagnosis field, not in the code.",
+        "The code is optional: leave it empty if you don't know it."
+      ],
+      "link": {
+        "staff": "/founder/hosting/all-medicalPages"
+      }
+    },
+    {
+      "id": "ordonnance",
+      "category": "consult",
+      "question": "How do I write a prescription?",
+      "keywords": [
+        "prescription",
+        "prescribe",
+        "medicine",
+        "drug",
+        "treatment"
+      ],
+      "steps": [
+        "The easiest way: add the medicines at the Treatment step of the consultation.",
+        "For a prescription on its own: open Patient care > Prescriptions and click Add.",
+        "Choose the patient, then the dose, frequency and duration of each medicine.",
+        "Click Save; the prescription can be printed."
+      ],
+      "link": {
+        "staff": "/founder/hosting/all-prescriptions"
+      }
+    },
+    {
+      "id": "dialyse",
+      "category": "consult",
+      "question": "How do I record a dialysis session?",
+      "keywords": [
+        "dialysis",
+        "session",
+        "kidney",
+        "haemodialysis"
+      ],
+      "steps": [
+        "Open the dialysis sessions screen with the button below.",
+        "Click Add.",
+        "Enter the patient, the date, the duration and the vital signs before and after the session.",
+        "Click Save."
+      ],
+      "link": {
+        "staff": "/founder/hosting/all-dialysisSessions"
+      }
+    },
+    {
+      "id": "admission",
+      "category": "hospi",
+      "question": "How do I admit a patient to hospital?",
+      "keywords": [
+        "admit",
+        "admission",
+        "hospitalize",
+        "bed",
+        "room"
+      ],
+      "steps": [
+        "Open Hospitalizations > Admissions.",
+        "Click Add.",
+        "Choose the patient, then a free room and bed.",
+        "Enter the reason and the doctor in charge, then save."
+      ],
+      "link": {
+        "staff": "/founder/hospitalization/all-admissions"
+      }
+    },
+    {
+      "id": "chambres-lits",
+      "category": "hospi",
+      "question": "How do I set up rooms and beds?",
+      "keywords": [
+        "room",
+        "bed",
+        "rooms",
+        "beds",
+        "create",
+        "setup"
+      ],
+      "steps": [
+        "Open Hospitalizations > Rooms and beds.",
+        "In the Rooms tab, add each room (type, category, price).",
+        "In the Beds tab, add the beds of each room.",
+        "Free beds then appear when admitting a patient."
+      ],
+      "link": {
+        "staff": "/founder/hospitalization/rooms-hub"
+      }
+    },
+    {
+      "id": "planning-soins",
+      "category": "hospi",
+      "question": "How do I plan care for an inpatient?",
+      "keywords": [
+        "planning",
+        "plan",
+        "care",
+        "schedule",
+        "nurse",
+        "inpatient"
+      ],
+      "steps": [
+        "Open Hospitalizations > Care planning.",
+        "Click Add.",
+        "Choose the admission, the care, the times and the duration.",
+        "Planned care appears in the planning; the nurse confirms it in Care performed."
+      ],
+      "link": {
+        "staff": "/founder/hospitalization/all-careSchedules"
+      }
+    },
+    {
+      "id": "constantes",
+      "category": "hospi",
+      "question": "Where do I enter vital signs (blood pressure, temperature…)?",
+      "keywords": [
+        "vital",
+        "signs",
+        "blood",
+        "pressure",
+        "temperature",
+        "pulse",
+        "checkup"
+      ],
+      "steps": [
+        "Open Nursing care > Patient vitals tab.",
+        "Click Add.",
+        "Choose the patient and enter the measured vital signs.",
+        "Click Save: they appear in the patient's record."
+      ],
+      "link": {
+        "staff": "/founder/nursing/nursing-hub/check-ups"
+      }
+    },
+    {
+      "id": "acte-infirmier",
+      "category": "hospi",
+      "question": "How do I record a nursing act (dressing, injection…)?",
+      "keywords": [
+        "nursing",
+        "act",
+        "dressing",
+        "injection",
+        "drip",
+        "care"
+      ],
+      "steps": [
+        "Open Nursing care > Care list tab.",
+        "Click Add.",
+        "Choose the patient and the care from the catalogue, then save.",
+        "The care is added to the patient's invoice."
+      ],
+      "link": {
+        "staff": "/founder/nursing/nursing-hub/nursing-acts"
+      }
+    },
+    {
+      "id": "demande-labo",
+      "category": "labo",
+      "question": "How do I request a laboratory test?",
+      "keywords": [
+        "laboratory",
+        "lab",
+        "test",
+        "analysis",
+        "request",
+        "sample"
+      ],
+      "steps": [
+        "During the consultation, add the tests at the Treatment step.",
+        "Or open Laboratory > Test list tab and click Add.",
+        "Choose the patient and the tests (or a test package).",
+        "Click Save: the request reaches the laboratory."
+      ],
+      "link": {
+        "staff": "/founder/laboratory/laboratory-hub/lab-requests"
+      }
+    },
+    {
+      "id": "resultat-labo",
+      "category": "labo",
+      "question": "How do I enter test results?",
+      "keywords": [
+        "result",
+        "results",
+        "enter",
+        "laboratory",
+        "test",
+        "validate"
+      ],
+      "steps": [
+        "Open Laboratory > Test results tab.",
+        "Choose the patient's test request.",
+        "Enter the value of each parameter.",
+        "Save: the results are visible in the patient's record."
+      ],
+      "link": {
+        "staff": "/founder/laboratory/laboratory-hub/lab-results"
+      }
+    },
+    {
+      "id": "catalogue-labo",
+      "category": "labo",
+      "question": "How do I add a test to the laboratory catalogue?",
+      "keywords": [
+        "catalogue",
+        "test",
+        "price",
+        "pack",
+        "laboratory",
+        "rate"
+      ],
+      "steps": [
+        "Open Laboratory > Test catalogue tab.",
+        "Click Add and enter the name, the price and the parameters.",
+        "To group several tests, use the Test packages tab."
+      ],
+      "link": {
+        "staff": "/founder/laboratory/laboratory-hub/lab-exam-catalogs"
+      }
+    },
+    {
+      "id": "ajouter-medicament",
+      "category": "pharma",
+      "question": "How do I add a medicine?",
+      "keywords": [
+        "medicine",
+        "drug",
+        "add",
+        "pharmacology",
+        "product"
+      ],
+      "steps": [
+        "Open Pharmacy > Pharmacology.",
+        "Click Add.",
+        "Enter the name, strength, form, price and alert threshold.",
+        "Click Save, then add a batch to put it in stock."
+      ],
+      "link": {
+        "staff": "/founder/hosting/all-medications"
+      }
+    },
+    {
+      "id": "lot-medicament",
+      "category": "pharma",
+      "question": "How do I add medicine stock (batch)?",
+      "keywords": [
+        "batch",
+        "stock",
+        "receive",
+        "reception",
+        "expiry",
+        "medicine"
+      ],
+      "steps": [
+        "Open Pharmacy > Batches.",
+        "Click Add.",
+        "Choose the medicine, the batch number, the quantity and the expiry date.",
+        "Click Save: the medicine's stock increases."
+      ],
+      "link": {
+        "staff": "/founder/pharmacy/all-batches"
+      }
+    },
+    {
+      "id": "remise-patient",
+      "category": "pharma",
+      "question": "How do I dispense medicines to a patient?",
+      "keywords": [
+        "dispense",
+        "deliver",
+        "give",
+        "patient",
+        "pharmacy"
+      ],
+      "steps": [
+        "Open Pharmacy > Dispensing.",
+        "Choose the patient and the prescription.",
+        "Check the quantities then confirm: stock is deducted automatically (batches closest to expiry first)."
+      ],
+      "link": {
+        "staff": "/founder/pharmacy/dispense"
+      }
+    },
+    {
+      "id": "rupture",
+      "category": "pharma",
+      "question": "How do I know which medicines to order?",
+      "keywords": [
+        "order",
+        "shortage",
+        "missing",
+        "threshold",
+        "alert",
+        "restock"
+      ],
+      "steps": [
+        "Open Pharmacy > Reorder list.",
+        "Medicines below their alert threshold are listed with the suggested quantity.",
+        "Then create a purchase order from Pharmacy > Purchase orders."
+      ],
+      "link": {
+        "staff": "/founder/pharmacy/reorder-list"
+      }
+    },
+    {
+      "id": "inventaire-pharma",
+      "category": "pharma",
+      "question": "How do I take stock of the pharmacy?",
+      "keywords": [
+        "inventory",
+        "count",
+        "stocktake",
+        "difference",
+        "pharmacy",
+        "stock"
+      ],
+      "steps": [
+        "Open Pharmacy > Inventory.",
+        "Enter the quantity actually counted for each batch.",
+        "Confirm: differences are recorded in the stock movements."
+      ],
+      "link": {
+        "staff": "/founder/pharmacy/inventory"
+      }
+    },
+    {
+      "id": "facture",
+      "category": "compta",
+      "question": "How do I create an invoice?",
+      "keywords": [
+        "invoice",
+        "bill",
+        "billing",
+        "amount",
+        "pay"
+      ],
+      "steps": [
+        "Acts (consultation, tests, medicines, care) are added automatically to the patient's invoice.",
+        "For a manual invoice: open Accounting > Invoices and click Add.",
+        "Choose the patient and the items to bill, then save."
+      ],
+      "link": {
+        "staff": "/founder/accountings/all-invoices"
+      }
+    },
+    {
+      "id": "encaisser",
+      "category": "compta",
+      "question": "How do I collect payment for an invoice?",
+      "keywords": [
+        "collect",
+        "payment",
+        "pay",
+        "cash",
+        "settle",
+        "cashier"
+      ],
+      "steps": [
+        "Open Accounting > Invoices.",
+        "Click the eye icon of the patient's invoice to open its details.",
+        "At the bottom of the window, click the Collect button, then choose the payment method (cash, Mobile Money, bank, insurance) and the amount.",
+        "Confirm: a receipt is generated and the invoice becomes Paid (or Partial)."
+      ],
+      "link": {
+        "staff": "/founder/accountings/all-invoices"
+      }
+    },
+    {
+      "id": "assurance",
+      "category": "compta",
+      "question": "How do I handle the share covered by insurance?",
+      "keywords": [
+        "insurance",
+        "insured",
+        "insurer",
+        "coverage",
+        "rate",
+        "statement"
+      ],
+      "steps": [
+        "Enter the insurer and the coverage rate in the patient's file.",
+        "On their invoices, the insurance and patient shares are calculated automatically.",
+        "Open Accounting > Insurance > Insurer statements tab to prepare the statement for the insurer."
+      ],
+      "link": {
+        "staff": "/founder/accountings/insurance/statements"
+      }
+    },
+    {
+      "id": "cloture-caisse",
+      "category": "compta",
+      "question": "How do I close the cash register?",
+      "keywords": [
+        "closing",
+        "close",
+        "cash",
+        "register",
+        "day",
+        "end"
+      ],
+      "steps": [
+        "Open Accounting > Cash closures.",
+        "Click Add: the period's payments are totalled by payment method.",
+        "Enter the amount actually counted and confirm."
+      ],
+      "link": {
+        "staff": "/founder/accountings/cash-closures"
+      }
+    },
+    {
+      "id": "depense",
+      "category": "compta",
+      "question": "How do I record an expense?",
+      "keywords": [
+        "expense",
+        "spending",
+        "money",
+        "pay",
+        "supplier",
+        "cost"
+      ],
+      "steps": [
+        "Open Accounting > Expenses.",
+        "In the Expenses tab, click Add.",
+        "Choose the expense type, the beneficiary, the amount and the payment method.",
+        "Save. The expense report is updated."
+      ],
+      "link": {
+        "staff": "/founder/accountings/expenses"
+      }
+    },
+    {
+      "id": "rapport-encaissements",
+      "category": "compta",
+      "question": "Where is the payments report?",
+      "keywords": [
+        "report",
+        "payments",
+        "revenue",
+        "income",
+        "export",
+        "pdf",
+        "excel"
+      ],
+      "steps": [
+        "Open Accounting > Payments, Report tab.",
+        "Filter by period, type of act or payment method.",
+        "Export to PDF or Excel with the buttons at the top right."
+      ],
+      "link": {
+        "staff": "/founder/accountings/cashins"
+      }
+    },
+    {
+      "id": "om-transactions",
+      "category": "om",
+      "question": "Where can I see payments received by Orange Money?",
+      "keywords": [
+        "orange",
+        "money",
+        "om",
+        "payment",
+        "transaction",
+        "mobile"
+      ],
+      "steps": [
+        "Open Orange Money > Payments.",
+        "The Patient column shows the patient's name, or the invoice number when the name is unknown.",
+        "Filter by status or date; click a pending line to check its status."
+      ],
+      "link": {
+        "staff": "/founder/oms/all-transactions"
+      }
+    },
+    {
+      "id": "om-retrait",
+      "category": "om",
+      "question": "How do I withdraw money received by Orange Money?",
+      "keywords": [
+        "withdraw",
+        "withdrawal",
+        "orange",
+        "money",
+        "cash",
+        "account"
+      ],
+      "steps": [
+        "Open Orange Money > Withdrawals.",
+        "Click Make a withdrawal.",
+        "Choose the withdrawal method and the amount, then confirm with the code you receive."
+      ],
+      "link": {
+        "staff": "/founder/oms/all-retraits"
+      }
+    },
+    {
+      "id": "article-stock",
+      "category": "stock",
+      "question": "How do I add an item or equipment to the stock?",
+      "keywords": [
+        "item",
+        "equipment",
+        "consumable",
+        "stock",
+        "add",
+        "gloves",
+        "syringe"
+      ],
+      "steps": [
+        "Open Stock management > Items & equipment.",
+        "Items tab: click Add and enter the reference, unit, price and alert threshold.",
+        "Equipment tab: add the equipment and link it to its item (units per box)."
+      ],
+      "link": {
+        "staff": "/founder/stocks/items"
+      }
+    },
+    {
+      "id": "sortie-stock",
+      "category": "stock",
+      "question": "How do I take equipment out of the stock?",
+      "keywords": [
+        "withdraw",
+        "take",
+        "consume",
+        "use",
+        "equipment",
+        "stock"
+      ],
+      "steps": [
+        "Open Stock management > Items & equipment, Equipment tab.",
+        "On the equipment's row, click the Stock withdrawal button (minus circle).",
+        "Enter the number of boxes and/or units and the reason, then confirm."
+      ],
+      "link": {
+        "staff": "/founder/stocks/items/materiels"
+      }
+    },
+    {
+      "id": "inventaire-stock",
+      "category": "stock",
+      "question": "How do I count an item and see its history?",
+      "keywords": [
+        "inventory",
+        "count",
+        "history",
+        "movement",
+        "item",
+        "stock"
+      ],
+      "steps": [
+        "Open Stock management > Items & equipment, Items tab.",
+        "Stock count button (clipboard): enter the counted quantity, the difference is recorded.",
+        "History button (clock): every entry, withdrawal and count of the item."
+      ],
+      "link": {
+        "staff": "/founder/stocks/items/articles"
+      }
+    },
+    {
+      "id": "fournisseur",
+      "category": "stock",
+      "question": "How do I add a supplier?",
+      "keywords": [
+        "supplier",
+        "suppliers",
+        "wholesaler",
+        "vendor",
+        "add"
+      ],
+      "steps": [
+        "Open Stock management > Suppliers.",
+        "Click Add, enter the name, phone and address, then save."
+      ],
+      "link": {
+        "staff": "/founder/accountings/all-suppliers"
+      }
+    },
+    {
+      "id": "ajouter-personnel",
+      "category": "orga",
+      "question": "How do I add a staff member?",
+      "keywords": [
+        "staff",
+        "employee",
+        "doctor",
+        "nurse",
+        "add",
+        "account",
+        "user"
+      ],
+      "steps": [
+        "Open Organisation > Staff.",
+        "Click Add.",
+        "Enter their identity, position, department and role (which sets their access).",
+        "Save: they can log in with their credentials."
+      ],
+      "link": {
+        "staff": "/founder/organisations/all-staffs"
+      }
+    },
+    {
+      "id": "services",
+      "category": "orga",
+      "question": "How do I create departments and positions?",
+      "keywords": [
+        "department",
+        "departments",
+        "position",
+        "positions",
+        "service"
+      ],
+      "steps": [
+        "Open Organisation > Departments to create the departments (general medicine, paediatrics…).",
+        "Open Organisation > Positions to create the staff positions."
+      ],
+      "link": {
+        "staff": "/founder/hosting/all-departements"
+      }
+    },
+    {
+      "id": "acces",
+      "category": "orga",
+      "question": "A user can't see a menu, why?",
+      "keywords": [
+        "access",
+        "right",
+        "permission",
+        "menu",
+        "see",
+        "blocked",
+        "role"
+      ],
+      "steps": [
+        "Menus depend on the user's role and permissions.",
+        "Check their role in Organisation > Staff.",
+        "If needed, ask the administrator to add the permission to the role."
+      ],
+      "link": {
+        "staff": "/founder/organisations/all-staffs"
+      }
+    },
+    {
+      "id": "rapport-journalier",
+      "category": "orga",
+      "question": "How do I write the daily report?",
+      "keywords": [
+        "report",
+        "daily",
+        "day",
+        "activity",
+        "summary"
+      ],
+      "steps": [
+        "Open Organisation > Daily reports.",
+        "Click Add, describe the day's activity and save."
+      ],
+      "link": {
+        "staff": "/founder/organisations/all-dailyReports"
+      }
+    },
+    {
+      "id": "tableau-bord",
+      "category": "pilotage",
+      "question": "Where can I see the facility's figures?",
+      "keywords": [
+        "dashboard",
+        "statistics",
+        "figures",
+        "collected",
+        "expenses",
+        "balance"
+      ],
+      "steps": [
+        "Open the Dashboard.",
+        "Choose the period: the top cards show collected amount, expenses, balance and insurance share.",
+        "The tabs detail finances, activity, revenue by act, expenses, HR and the comparison of centres."
+      ],
+      "link": {
+        "staff": "/founder/dashboard/main"
+      }
+    },
+    {
+      "id": "export",
+      "category": "pilotage",
+      "question": "How do I export a list to PDF or Excel?",
+      "keywords": [
+        "export",
+        "pdf",
+        "excel",
+        "print",
+        "download"
+      ],
+      "steps": [
+        "Open the list to export.",
+        "Use the PDF or Excel buttons at the top of the list: the displayed table is exported with the current filters."
+      ]
+    },
+    {
+      "id": "changer-centre",
+      "category": "pilotage",
+      "question": "How do I switch to another health centre?",
+      "keywords": [
+        "centre",
+        "center",
+        "switch",
+        "change",
+        "clinic",
+        "facility",
+        "site"
+      ],
+      "steps": [
+        "Click Change Service at the top of the screen.",
+        "Choose the centre: all lists and the dashboard switch to that centre."
+      ]
+    }
+  ]
+}
